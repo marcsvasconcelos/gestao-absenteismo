@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -210,7 +210,25 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
 .abs-support-bar .abs-support-atestado{background:#000080}
 .abs-support-bar .abs-support-inss{background:var(--orange)}
 </style>
-</head>
+<style>
+#insights.insightgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#insights .insight-static{margin:0;min-width:0}
+#insights .insight-static summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+#insights .insight-static summary::-webkit-details-marker{display:none}
+#insights .insight-static summary b{margin:0}
+#insights .insight-static p{overflow-wrap:anywhere}
+#insights .insight-arrow{width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#insights .insight-static[open] .insight-arrow{transform:translateY(2px) rotate(225deg)}
+.abs-bars-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-right:28px;margin-bottom:12px}.abs-bars-heading>div:first-child{min-width:0}.abs-bars-heading .desc{margin-bottom:0}body:not(.presence-view) .chart:has(.abs-bars-heading) h2{padding-right:0}.abs-bars-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px;margin:0;font-size:11px;font-weight:700;flex:none}
+.abs-bars-legend span{display:inline-flex;align-items:center;gap:5px}
+.abs-bars-legend i{width:8px;height:8px;border-radius:50%;outline:none;border:0;box-shadow:none}
+.presence-view .abs-bars-legend{display:none}
+@media(max-width:700px){#insights.insightgrid{grid-template-columns:1fr}}
+</style><style>
+.presence-bank-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin:0 0 12px;color:var(--ink);font-size:11px;font-weight:700}
+.presence-bank-legend span{display:inline-flex;align-items:center;gap:5px}
+.presence-bank-legend i{width:8px;height:8px;border-radius:50%;flex:none}
+</style></head>
 <body class="login-required dark"><section id="loginGate" class="login-gate" aria-labelledby="loginTitle"><div class="login-box"><p class="login-kicker">Dashboard Corporativo | ABS</p><h1 id="loginTitle">Gestão de Absenteísmo</h1><p class="login-sub">Informe seu nome e selecione a área para continuar.</p><form id="loginForm" class="login-form" novalidate><div class="login-field"><label for="loginName">Nome</label><input id="loginName" type="text" placeholder="Digite seu primeiro nome" autocomplete="off" required></div><div class="login-field"><label for="loginArea">Área</label><select id="loginArea" required><option value="">Selecione a área</option><option value="REL. VAREJO">REL. VAREJO</option></select></div><p id="loginError" class="login-error" role="alert" aria-live="polite"></p><button id="loginSubmit" class="login-submit" type="submit" disabled>Acessar</button></form></div></section><main class="wrap" id="dashboard" tabindex="-1">
 <header class="top"><div><div class="eyebrow">Painel de acompanhamento</div><h1>Dashboard Executivo</h1><p class="sub">Gestão de Absenteísmo | ABS</p></div><div class="top-actions"><div class="upload-group"><label for="fileUpload" class="btn-upload">Anexar Base</label><input type="file" id="fileUpload" accept=".xlsx, .xls" style="display:none;"><span class="status" id="status">Aguardando arquivo</span></div><button type="button" id="themeToggle" class="theme-toggle" aria-label="Alternar para modo padrão" aria-pressed="true"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/><path d="M16.5 4.5v4M14.5 6.5h4"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
 <div class="view-switch" role="group" aria-label="Visão do dashboard">
@@ -219,7 +237,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
 </div>
 <section class="panel filters"><div class="filtergrid"><div class="filter"><label for="fPeriod">Período</label><select id="fPeriod" class="source-select" multiple disabled></select></div><div class="filter"><label for="fApoio">Apoio</label><select id="fApoio" class="source-select" multiple disabled></select></div><div class="filter"><label for="fColab">Colaborador</label><select id="fColab" class="source-select" multiple disabled></select></div><div class="filter" id="presenceInterFilter"><label for="fInter">Intercorrência</label><select id="fInter" class="source-select" multiple disabled></select><button type="button" class="presence-only presence-lock-button multi-trigger" data-lock-message="O filtro Intercorrência só está habilitado na Visão ABS." aria-label="Intercorrência bloqueada. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Intercorrência bloqueada</span></button></div><div class="actions-wrap"><button type="button" class="btn-clear" onclick="resetFilters()">Limpar filtros</button></div></div><div class="filter-note"><span>Selecione vários itens no menu. Nenhuma seleção equivale a Todos.</span></div></section>
 <section class="cards"><article class="panel card"><label>COLABORADORES</label><button type="button" class="leave-details-open presence-card-details" id="absPeopleDetailsOpen" aria-label="Ver detalhes de COLABORADORES" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiColab">0</div><div class="hint">COLAB. ÚNICOS - ABA CALCULADORA</div></article><article class="panel card presence-card-lock"><label>ATESTADOS</label><button type="button" class="leave-details-open" id="absCertificatesDetailsOpen" aria-label="Ver detalhes de ATESTADOS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Atestados só está habilitado na Visão ABS." aria-label="ATESTADOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAtest">0</div><div class="hint">CONTAGEM: DIAS ATESTADO</div></article><article class="panel card presence-card-lock"><label>AFASTAMENTOS</label><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Afastamentos só está habilitado na Visão ABS." aria-label="AFASTAMENTOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAfast">0</div><div class="hint">INSS E/OU LICENÇA MATERNIDADE · VER DETALHES</div><button type="button" id="leaveDetailsOpen" class="leave-details-open" aria-label="Ver detalhes dos afastamentos no recorte" aria-haspopup="dialog" aria-controls="leaveDetails"></button></article><article class="panel card"><label>DIAS ÚTEIS</label><button type="button" class="leave-details-open presence-card-details" id="absWorkdaysDetailsOpen" aria-label="Ver detalhes de DIAS ÚTEIS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiDias">0</div><div class="hint">CONTAGEM DE DIAS ÚTEIS PERÍODO</div></article><article class="panel card"><label>MAIOR ABS</label><button type="button" class="leave-details-open" id="maxAbsDetailsOpen" aria-label="Ver cálculo e detalhes do Maior ABS" aria-haspopup="dialog" aria-controls="maxAbsDetails"></button><button type="button" class="leave-details-open presence-only presence-card-details" id="presenceMaxDetailsOpen" aria-label="Ver detalhes de Maior Presença" aria-haspopup="dialog" aria-controls="absCardDetails" hidden></button><button type="button" class="abs-info-button presence-only" id="presenceMaxOpen" aria-label="Como é calculado o card Maior Presença" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiMax">0,00%</div><div class="hint" id="kpiMaxName">—</div></article><article class="panel card"><label>ABS GERAL</label><button type="button" class="leave-details-open presence-card-details" id="absGeneralDetailsOpen" aria-label="Ver detalhes de ABS GERAL" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="abs-info-button" id="absInfoOpen" aria-label="Informações sobre o cálculo do ABS Geral" aria-haspopup="dialog" aria-controls="absInfoModal">i</button><button type="button" class="abs-info-button presence-only" id="presenceGeneralOpen" aria-label="Como é calculado o card Presença Geral" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiAbs">0,00%</div><div class="hint" id="absHint">Intercorrências ÷ dias de exposição totais × 100</div></article></section>
-<section class="grid"><article class="panel chart"><h2>ABS | APOIO</h2><p class="desc">Contagem em dias e taxa da CALCULADORA: Atestados em Azul | INSS em Laranja.</p><div class="bars" id="supportChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart"><h2>EVOLUÇÃO | PERÍODO</h2><p class="desc">Dias e % de ABS por tipo na CALCULADORA. Azul: atestados. Laranja: INSS.</p><div class="bars" id="periodChart"><div class="empty">Aguardando arquivo...</div></div></article>
+<section class="grid"><article class="panel chart"><div class="abs-bars-heading"><div><h2>ABS | APOIO</h2><p class="desc">Contagem em dias e taxa da CALCULADORA: Atestados em Azul | INSS em Laranja.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="supportChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart"><div class="abs-bars-heading"><div><h2>EVOLUÇÃO | PERÍODO</h2><p class="desc">Dias e % de ABS por tipo na CALCULADORA. Azul: atestados. Laranja: INSS.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="periodChart"><div class="empty">Aguardando arquivo...</div></div></article>
 <article class="panel chart attest-line-panel" aria-labelledby="attestLineTitle">
   <div class="attest-line-head">
     <div>
@@ -259,7 +277,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   </div>
   <div id="absAbsenceChart"><div class="empty">Aguardando arquivo...</div></div>
 </article>
-<article class="panel chart"><h2>INTERCORRÊNCIAS | VOLUME</h2><p class="desc">Distribuição por volume e percentual. INSS soma a coluna DIAS INSS da aba RESULTADO APOIO. Passe o cursor ou selecione uma fatia para ver os valores.</p><div class="donut-chart" id="eventChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart ranking-panel"><h2>RANKING | ABS</h2><p class="desc">Taxa individual e dias de ABS no recorte. O filtro Intercorrência considera atestados válidos e dias de INSS.</p><div class="ranklist" id="ranking"><div class="empty">Aguardando arquivo...</div></div></article></section>
+<article class="panel chart"><h2>INTERCORRÊNCIAS | VOLUME</h2><p class="desc">Pessoas únicas por intercorrência no recorte. Uma pessoa pode aparecer em mais de um tipo. O total central soma as categorias.</p><div class="donut-chart" id="eventChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart ranking-panel"><h2>RANKING | ABS</h2><p class="desc">Taxa individual e dias de ABS no recorte. O filtro Intercorrência considera atestados válidos e dias de INSS.</p><div class="ranklist" id="ranking"><div class="empty">Aguardando arquivo...</div></div></article></section>
 <section class="presence-only presence-metrics" hidden aria-label="Indicadores de presença">
   <article class="panel chart">
     <div class="presence-work-heading">
@@ -280,7 +298,8 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   </article>
   <article class="panel chart">
     <h2>BANCO DE HORAS | APOIO</h2>
-    <p class="desc">Horas negativas em laranja e positivas em azul-claro. Selecione a seta de um apoio para ver os saldos individuais do último fechamento do recorte.</p>
+    <p class="desc">Selecione a seta para ver os saldos individuais do último fechamento do recorte.</p>
+    <div class="presence-bank-legend" role="group" aria-label="Legenda do banco de horas"><span>Horas negativas <i style="background:#EC5800" aria-hidden="true"></i></span><span>Horas positivas <i style="background:#008000" aria-hidden="true"></i></span></div>
     <div id="presenceBankReport"><div class="empty">Aguardando arquivo...</div></div>
   </article>
 </section>
@@ -809,13 +828,21 @@ function drawFilteredAbsBars(chartId, calc, groupKey, unsupportedMessage) {
   }).join('');
 }
 function absVolumeCounts(rows) {
-  const totals = eventCounts(rows.filter(row => leaveType(row) !== 'Afastamento INSS'));
-  const {total: inssDays} = summarizeInssDays(leavePeople(rows));
-  if (inssDays > 0) totals.set('AFASTAMENTO INSS', inssDays);
-  return totals;
+  const groups = new Map();
+  for (const row of rows) {
+    if (!hasEvent(row)) continue;
+    const type = norm(row['INTERCORRÊNCIA']);
+    if (type === 'ATESTADO' && !isRecordedWorkday(row)) continue;
+    const registration = String(row.REGISTRO ?? '').trim();
+    const name = norm(row.COLABORADOR);
+    if (!registration && !name) continue;
+    const person = registration ? 'registro:' + registration : 'nome:' + name;
+    if (!groups.has(type)) groups.set(type, new Set());
+    groups.get(type).add(person);
+  }
+  return new Map([...groups].map(([type, people]) => [type, people.size]));
 }
-
-function drawEvents(s,presenceCounts=null){const el=$('eventChart'),data=[];const totals=presenceCounts??absVolumeCounts(s);const colorFor=name=>presenceCounts&&name==='Presentes'?'#008000':trendEventColor(name);totals.forEach((count,name)=>data.push({name,count}));data.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));const total=data.reduce((n,x)=>n+x.count,0);if(!total){el.innerHTML=presenceCounts?'<div class="empty">Sem registros de presença ou férias no recorte.</div>':'<div class="empty">Sem intercorrências para os filtros selecionados.</div>';return}const ns='http://www.w3.org/2000/svg',radius=87,circ=2*Math.PI*radius,gap=2,wrap=document.createElement('div');wrap.className='donut-layout';const visual=document.createElement('div');visual.className='donut-wrap';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('class','donut-svg');svg.setAttribute('role','group');svg.setAttribute('aria-label',presenceCounts?'Distribuição de presentes e férias':'Distribuição das intercorrências');const track=document.createElementNS(ns,'circle');track.setAttribute('cx','120');track.setAttribute('cy','120');track.setAttribute('r',String(radius));track.setAttribute('class','donut-track');svg.append(track);let offset=0;const segments=[];data.forEach(item=>{const length=circ*item.count/total,segment=document.createElementNS(ns,'circle');segment.setAttribute('cx','120');segment.setAttribute('cy','120');segment.setAttribute('r',String(radius));segment.setAttribute('class','donut-segment');segment.setAttribute('stroke',colorFor(item.name));segment.setAttribute('stroke-dasharray',`${Math.max(0,length-gap)} ${circ-Math.max(0,length-gap)}`);segment.setAttribute('stroke-dashoffset',String(-offset));segment.setAttribute('tabindex','0');segment.setAttribute('role','button');segment.setAttribute('aria-label',`${item.name}: ${item.count} ${!presenceCounts && item.name === 'AFASTAMENTO INSS' ? 'dias INSS' : 'registros'}, ${fmt(item.count/total*100,1)}%`);segment.dataset.name=item.name;segment.dataset.count=String(item.count);segment.dataset.percent=String(item.count/total*100);segment.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('focus',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('blur',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));segment.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDonutPin(el,item.name,item.count,item.count/total*100,total)}});svg.append(segment);segments.push(segment);offset+=length});const center=document.createElement('div');center.className='donut-center';center.innerHTML=`<strong id="eventDonutValue">${fmt(total)}</strong><span id="eventDonutLabel">Total</span>`;visual.append(svg,center);const legend=document.createElement('div');legend.className='donut-legend';data.forEach(item=>{const row=document.createElement('button');row.type='button';row.className='donut-legend-item';row.title='Clique para destacar este tipo';const dot=document.createElement('span');dot.className='donut-dot';dot.style.background=colorFor(item.name);const name=document.createElement('span');name.className='donut-legend-name';name.textContent=item.name;const value=document.createElement('span');value.className='donut-legend-value';value.textContent=`${fmt(item.count)} · ${fmt(item.count/total*100,1)}%`;row.append(dot,name,value);row.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));row.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});row.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));legend.append(row)});wrap.append(visual,legend);el.dataset.pinned='';el.innerHTML='';el.append(wrap);el.addEventListener('click',event=>{if(event.target===el||event.target===wrap){el.dataset.pinned='';segments.forEach(x=>x.classList.remove('active','dimmed'));showDonutCenter('Total',total,100)}})}function showDonutCenter(label,count,percent){const value=$('eventDonutValue'),title=$('eventDonutLabel');if(value)value.textContent=fmt(count);if(title)title.textContent=label==='Total'?'Total':`${label} · ${fmt(percent,1)}%`}function toggleDonutPin(el,name,count,percent,total){const current=el.dataset.pinned;el.dataset.pinned=current===name?'':name;el.querySelectorAll('.donut-segment').forEach(segment=>{const active=segment.dataset.name===el.dataset.pinned;segment.classList.toggle('active',active);segment.classList.toggle('dimmed',Boolean(el.dataset.pinned)&&!active)});if(el.dataset.pinned)showDonutCenter(name,count,percent);else showDonutCenter('Total',total,100)}
+function drawEvents(s,presenceCounts=null){const el=$('eventChart'),data=[];const totals=presenceCounts??absVolumeCounts(s);const colorFor=name=>presenceCounts&&name==='Presentes'?'#008000':trendEventColor(name);totals.forEach((count,name)=>data.push({name,count}));data.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));const total=data.reduce((n,x)=>n+x.count,0);if(!total){el.innerHTML=presenceCounts?'<div class="empty">Sem registros de presença ou férias no recorte.</div>':'<div class="empty">Sem intercorrências para os filtros selecionados.</div>';return}const ns='http://www.w3.org/2000/svg',radius=87,circ=2*Math.PI*radius,gap=2,wrap=document.createElement('div');wrap.className='donut-layout';const visual=document.createElement('div');visual.className='donut-wrap';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('class','donut-svg');svg.setAttribute('role','group');svg.setAttribute('aria-label',presenceCounts?'Distribuição de presentes e férias':'Distribuição das intercorrências');const track=document.createElementNS(ns,'circle');track.setAttribute('cx','120');track.setAttribute('cy','120');track.setAttribute('r',String(radius));track.setAttribute('class','donut-track');svg.append(track);let offset=0;const segments=[];data.forEach(item=>{const length=circ*item.count/total,segment=document.createElementNS(ns,'circle');segment.setAttribute('cx','120');segment.setAttribute('cy','120');segment.setAttribute('r',String(radius));segment.setAttribute('class','donut-segment');segment.setAttribute('stroke',colorFor(item.name));segment.setAttribute('stroke-dasharray',`${Math.max(0,length-gap)} ${circ-Math.max(0,length-gap)}`);segment.setAttribute('stroke-dashoffset',String(-offset));segment.setAttribute('tabindex','0');segment.setAttribute('role','button');segment.setAttribute('aria-label',`${item.name}: ${item.count} ${'pessoas'}, ${fmt(item.count/total*100,1)}%`);segment.dataset.name=item.name;segment.dataset.count=String(item.count);segment.dataset.percent=String(item.count/total*100);segment.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('focus',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('blur',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));segment.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDonutPin(el,item.name,item.count,item.count/total*100,total)}});svg.append(segment);segments.push(segment);offset+=length});const center=document.createElement('div');center.className='donut-center';center.innerHTML=`<strong id="eventDonutValue">${fmt(total)}</strong><span id="eventDonutLabel">Total</span>`;visual.append(svg,center);const legend=document.createElement('div');legend.className='donut-legend';data.forEach(item=>{const row=document.createElement('button');row.type='button';row.className='donut-legend-item';row.title='Clique para destacar este tipo';const dot=document.createElement('span');dot.className='donut-dot';dot.style.background=colorFor(item.name);const name=document.createElement('span');name.className='donut-legend-name';name.textContent=item.name;const value=document.createElement('span');value.className='donut-legend-value';value.textContent=`${fmt(item.count)} · ${fmt(item.count/total*100,1)}%`;row.append(dot,name,value);row.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));row.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});row.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));legend.append(row)});wrap.append(visual,legend);el.dataset.pinned='';el.innerHTML='';el.append(wrap);el.addEventListener('click',event=>{if(event.target===el||event.target===wrap){el.dataset.pinned='';segments.forEach(x=>x.classList.remove('active','dimmed'));showDonutCenter('Total',total,100)}})}function showDonutCenter(label,count,percent){const value=$('eventDonutValue'),title=$('eventDonutLabel');if(value)value.textContent=fmt(count);if(title)title.textContent=label==='Total'?'Total':`${label} · ${fmt(percent,1)}%`}function toggleDonutPin(el,name,count,percent,total){const current=el.dataset.pinned;el.dataset.pinned=current===name?'':name;el.querySelectorAll('.donut-segment').forEach(segment=>{const active=segment.dataset.name===el.dataset.pinned;segment.classList.toggle('active',active);segment.classList.toggle('dimmed',Boolean(el.dataset.pinned)&&!active)});if(el.dataset.pinned)showDonutCenter(name,count,percent);else showDonutCenter('Total',total,100)}
 function bars(id,data,valueFn,alertFn){const el=$(id);if(!data.length){el.innerHTML='<div class="empty">Sem registros para os filtros selecionados.</div>';return}const max=Math.max(1,...data.map(x=>x.rate??x.count));el.innerHTML=data.map(x=>`<div class="barrow"><span class="barlabel" title="${esc(x.name)}">${esc(x.name)}</span><div class="bar-bg"><div class="bar ${alertFn(x)?'alert':''}" style="width:${Math.max(1,(x.rate??x.count)/max*100)}%"></div></div><span class="barval">${valueFn(x)}</span></div>`).join('')}
 function rankRows(s,c,limit=10){const people=calcPeople(c),names=[...new Set(people.map(x=>String(x.COLABORADOR||'')).filter(Boolean))];return names.map(name=>{const personCalc=people.filter(x=>String(x.COLABORADOR)===name),count=calcOccurrenceTotal(personCalc),exposure=calcExposure(personCalc);return{name,count,rate:exposure?count/exposure:0}}).sort((a,b)=>b.rate-a.rate||b.count-a.count||a.name.localeCompare(b.name,'pt-BR')).slice(0,limit)}
 const absTrendDescription = "ATESTADO • DIAS | AFASTAMENTO INSS • DIAS";
@@ -1092,14 +1119,14 @@ function formatAbsGeneral(rate) {
 
 function periodInsightsHtml(findings) {
   if (!findings.length) return '<div class="empty">Sem dados para gerar insights neste recorte.</div>';
-  const list = items => '<ul>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul>';
-  return findings.map(([title, detail, items = []]) => {
-    const extra = items.length > 3
-      ? '<details><summary>Ver mais (' + fmt(items.length - 3) + ')</summary>' + list(items.slice(3)) + '</details>'
-      : '';
-    return '<div class="insight"><b>' + esc(title) + '</b>' + esc(detail) + (items.length ? list(items.slice(0, 3)) : '') + extra + '</div>';
+  return findings.map(([title, detail, items = [], ordered = false]) => {
+    const tag = ordered ? 'ol' : 'ul';
+    return '<details class="insight insight-static"><summary><b>' + esc(title) +
+      '</b><span class="insight-arrow" aria-hidden="true"></span></summary><p>' + esc(detail) +
+      '</p>' + (items.length ? '<' + tag + '>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</' + tag + '>' : '') + '</details>';
   }).join('');
 }
+
 
 function latestInsightPeriods(periods) {
   return uniq(periods.filter(period => String(period ?? '').trim())).sort(periodCompare).slice(-2);
@@ -1196,74 +1223,9 @@ let absInsightFrame;
 let absInsightOrigin;
 
 function renderAbsInsightCards(findings) {
-  const host = $('insights');
   if (absInsightFrame !== undefined) cancelAnimationFrame(absInsightFrame);
-  if (!findings.length) {
-    host.innerHTML = periodInsightsHtml([]);
-    return;
-  }
-  host.innerHTML = '<div class="abs-insight-panel">' +
-    (findings.length > 1 ? '<div class="abs-insight-toolbar"><button type="button" class="abs-insight-pause"></button></div>' : '') +
-    '<div class="abs-insight-strip" role="group" aria-label="Insights da Visão ABS">' +
-    findings.map(([title]) => '<button type="button" class="insight" aria-haspopup="dialog" aria-controls="absInsightDialog"><b>' + esc(title) + '</b></button>').join('') +
-    '</div></div>';
-  const strip = host.querySelector('.abs-insight-strip');
-  const pause = host.querySelector('.abs-insight-pause');
-  const dialog = $('absInsightDialog');
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hover = window.matchMedia('(hover: hover)');
-  [...strip.children].forEach((button, index) => {
-    button.addEventListener('click', () => {
-      const [title, detail, items = [], ordered = false] = findings[index];
-      $('absInsightTitle').textContent = title;
-      $('absInsightDetail').textContent = detail;
-      const list = ordered ? 'ol' : 'ul';
-      $('absInsightItems').innerHTML = items.length
-        ? '<' + list + '>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</' + list + '>' : '';
-      absInsightOrigin = button;
-      dialog.showModal();
-      $('absInsightClose').focus({preventScroll: true});
-    });
-  });
-  if (!pause) return;
-  function updatePause() {
-    pause.textContent = absInsightsPaused ? 'Retomar rolagem' : 'Pausar rolagem';
-  }
-  updatePause();
-  pause.addEventListener('click', () => {
-    absInsightsPaused = !absInsightsPaused;
-    updatePause();
-  });
-  let previous;
-  let remainder = 0;
-  let direction = 1;
-  function scroll(now) {
-    if (!strip.isConnected || presenceViewActive) {
-      absInsightFrame = undefined;
-      return;
-    }
-    const elapsed = previous === undefined ? 0 : Math.min(now - previous, 50);
-    previous = now;
-    const end = strip.scrollWidth - strip.clientWidth;
-    pause.hidden = end <= 0;
-    const hovering = hover.matches && strip.matches(':hover');
-    const keyboardFocus = strip.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-    if (end > 0 && !document.hidden && !motion.matches && !absInsightsPaused &&
-      !dialog.open && !hovering && !keyboardFocus) {
-      if (strip.scrollLeft >= end - 1) direction = -1;
-      if (strip.scrollLeft <= 0) direction = 1;
-      remainder += elapsed * 0.06;
-      const step = Math.floor(remainder);
-      if (step) {
-        strip.scrollTo({left: strip.scrollLeft + step * direction, behavior: "instant"});
-        remainder -= step;
-      }
-    } else {
-      remainder = 0;
-    }
-    absInsightFrame = requestAnimationFrame(scroll);
-  }
-  absInsightFrame = requestAnimationFrame(scroll);
+  absInsightFrame = undefined;
+  $('insights').innerHTML = periodInsightsHtml(findings);
 }
 
 $('absInsightClose').addEventListener('click', () => $('absInsightDialog').close());
