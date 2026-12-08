@@ -1,11 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title> Dashboard Executivo | Gestão de Absenteísmo | ABS</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--bg-light:#EFEDE6;--bg:var(--bg-light);--navy:#102B80;--green:#06402B;--orange:#FF4E05;--dashboard-font:"Pitanga",Inter,"Segoe UI",Arial,sans-serif;--ink:#17231d;--muted:#778078;--line:#e8e6df;--white:#fff;--shadow:0 8px 24px #122b1610}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--dashboard-font)}button,input,select,textarea{font-family:var(--dashboard-font)}.wrap{max-width:1480px;margin:auto;padding:30px 34px 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.top h1{margin:5px 0 0;font-size:32px;line-height:1.1;letter-spacing:-.04em}.sub{margin:5px 0 0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:8px;padding:12px 17px;color:#fff;font:700 11px/1.2 var(--dashboard-font);letter-spacing:.04em;cursor:pointer;transition:opacity .16s,transform .16s}.btn:hover{opacity:.85;transform:translateY(-1px)}.attach{background:var(--green)}.panel{background:#fff;border:1px solid #e8e6df;border-radius:12px;box-shadow:var(--shadow)}.filters{padding:16px 18px;margin-bottom:14px}.filtergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.filter label{display:block;margin:0 0 6px;color:#657068;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.filter select{width:100%;height:92px;padding:5px 7px;border:1px solid #dbded9;border-radius:7px;background:#fff;color:var(--ink);font:12px/1.35 var(--dashboard-font);outline:none}.filter select:focus{border-color:var(--navy);box-shadow:0 0 0 2px #102b801c}.filter option{padding:4px}.filter select:disabled{background:#f7f6f1}.filter-note{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;color:var(--muted);font-size:11px}.status{font-weight:700;color:var(--green)}body{--card-blue-value:var(--navy)}.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:14px}.card{position:relative;padding:15px 16px;min-height:105px;overflow:hidden}.card:before{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);content:""}.card:nth-child(odd){--accent:var(--orange)}.card:nth-child(even){--accent:var(--navy)}.card label{color:#111815;font-size:9px;font-weight:800;letter-spacing:.1em}.value{margin-top:10px;color:var(--accent);font-size:25px;font-weight:850;letter-spacing:-.04em;line-height:1.1}.hint{margin-top:4px;color:var(--muted);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kpiMaxName{white-space:normal;overflow:visible}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:14px}.chart{padding:16px 18px;min-height:246px}.chart h2,.tablehead h2{margin:0;font-size:13px;letter-spacing:.01em}.desc{margin:3px 0 12px;color:var(--muted);font-size:10px}.bars{display:grid;gap:10px;min-height:170px;align-content:start}.barrow{display:grid;grid-template-columns:minmax(94px,145px) minmax(60px,1fr) 70px;align-items:center;gap:9px;font-size:10px}#supportChart .barrow{grid-template-columns:minmax(70px,145px) minmax(40px,1fr) max-content}.barlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#47544b}.bar-bg{height:12px;border-radius:999px;background:#eceeea;overflow:hidden}.bar{height:100%;min-width:2px;border-radius:999px;background:var(--navy);transition:width .35s ease}.bar.alert{background:var(--orange)}.barval{text-align:right;color:#536057;font-variant-numeric:tabular-nums}.empty{padding:23px;text-align:center;color:#7a837c;font-size:12px}.ranklist{display:grid;gap:7px}.rankrow{display:grid;grid-template-columns:30px minmax(100px,1fr) 75px 100px;gap:9px;align-items:center;padding:7px 9px;border-radius:7px;background:#f8f8f5;font-size:10px}.ranknum{color:var(--navy);font-size:14px;font-weight:850}.rankname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.rankpct,.rankcount{text-align:right;color:#657068;font-variant-numeric:tabular-nums}.rankpct{color:var(--navy);font-weight:800}.insights{padding:16px 18px;margin-bottom:14px}.insights h2{font-size:13px;margin:0 0 10px}.insightgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.insight{padding:10px 11px;border-left:3px solid var(--navy);border-radius:0 7px 7px 0;background:#f6f7f8;font-size:10px}.insight b{display:block;margin-bottom:3px;color:var(--navy);font-size:9px;letter-spacing:.07em;text-transform:uppercase}.full{width:100%;overflow:hidden}.tablehead{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.tablewrap{width:100%;max-height:470px;overflow:auto}#tablewrap tr>:nth-child(8){width:64px;min-width:64px;max-width:64px;padding-inline:5px;white-space:normal;overflow-wrap:break-word}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;text-align:center;font-size:9px;letter-spacing:.05em}th,td{padding:9px 10px;border-bottom:1px solid #eeede8;text-align:center}tbody tr:hover{background:#F7F5F0}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#E4EDF4;color:var(--navy);font-size:9px;font-weight:750}.pill.alert{background:#FFE3D8;color:#B73500}.pill.vacation{background:#E3B505;color:#231B00;text-shadow:none}
+:root{--bg-light:#EFEDE6;--bg:var(--bg-light);--navy:#102B80;--green:#06402B;--orange:#FF4E05;--dashboard-font:"Pitanga",Inter,"Segoe UI",Arial,sans-serif;--ink:#17231d;--muted:#778078;--line:#e8e6df;--white:#fff;--shadow:0 8px 24px #122b1610}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--dashboard-font)}button,input,select,textarea{font-family:var(--dashboard-font)}.wrap{max-width:1480px;margin:auto;padding:30px 34px 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.top h1{margin:5px 0 0;font-size:32px;line-height:1.1;letter-spacing:-.04em}.sub{margin:5px 0 0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:8px;padding:12px 17px;color:#fff;font:700 11px/1.2 var(--dashboard-font);letter-spacing:.04em;cursor:pointer;transition:opacity .16s,transform .16s}.btn:hover{opacity:.85;transform:translateY(-1px)}.attach{background:var(--green)}.panel{background:#fff;border:1px solid #e8e6df;border-radius:12px;box-shadow:var(--shadow)}.filters{padding:16px 18px;margin-bottom:14px}.filtergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.filter label{display:block;margin:0 0 6px;color:#657068;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.filter select{width:100%;height:92px;padding:5px 7px;border:1px solid #dbded9;border-radius:7px;background:#fff;color:var(--ink);font:12px/1.35 var(--dashboard-font);outline:none}.filter select:focus{border-color:var(--navy);box-shadow:0 0 0 2px #102b801c}.filter option{padding:4px}.filter select:disabled{background:#f7f6f1}.filter-note{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;color:var(--muted);font-size:11px}.status{font-weight:700;color:var(--green)}body{--card-blue-value:var(--navy)}.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:14px}.card{position:relative;padding:15px 16px;min-height:105px;overflow:hidden}.card:before{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);content:""}.card:nth-child(odd){--accent:var(--orange)}.card:nth-child(even){--accent:var(--navy)}.card label{color:#111815;font-size:9px;font-weight:800;letter-spacing:.1em}.value{margin-top:10px;color:var(--accent);font-size:25px;font-weight:850;letter-spacing:-.04em;line-height:1.1}.hint{margin-top:4px;color:var(--muted);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kpiMaxName{white-space:normal;overflow:visible}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:14px}.chart{padding:16px 18px;min-height:246px}.chart h2,.tablehead h2{margin:0;font-size:13px;letter-spacing:.01em}.desc{margin:3px 0 12px;color:var(--muted);font-size:10px}.bars{display:grid;gap:10px;min-height:170px;align-content:start}.barrow{display:grid;grid-template-columns:minmax(94px,145px) minmax(60px,1fr) 70px;align-items:center;gap:9px;font-size:10px}#supportChart .barrow{grid-template-columns:minmax(70px,145px) minmax(40px,1fr) max-content}.barlabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#47544b}.bar-bg{height:12px;border-radius:999px;background:#eceeea;overflow:hidden}.bar{height:100%;min-width:2px;border-radius:999px;background:var(--navy);transition:width .35s ease}.bar.alert{background:var(--orange)}.barval{text-align:right;color:#536057;font-variant-numeric:tabular-nums}.empty{padding:23px;text-align:center;color:#7a837c;font-size:12px}.ranklist{display:grid;gap:7px}.rankrow{display:grid;grid-template-columns:30px minmax(100px,1fr) 75px 100px;gap:9px;align-items:center;padding:7px 9px;border-radius:7px;background:#f8f8f5;font-size:10px}.ranknum{color:var(--navy);font-size:14px;font-weight:850}.rankname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.rankpct,.rankcount{text-align:right;color:#657068;font-variant-numeric:tabular-nums}.rankpct{color:var(--navy);font-weight:800}.insights{padding:16px 18px;margin-bottom:14px}.insights h2{font-size:13px;margin:0 0 10px}.insightgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.insight{padding:10px 11px;border-left:3px solid var(--navy);border-radius:0 7px 7px 0;background:#f6f7f8;font-size:10px}.insight b{display:block;margin-bottom:3px;color:var(--navy);font-size:9px;letter-spacing:.07em;text-transform:uppercase}.full{width:100%;overflow:hidden}.tablehead{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}.tablewrap{width:100%;max-height:470px;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}thead th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;text-align:center;font-size:9px;letter-spacing:.05em}th,td{padding:9px 10px;border-bottom:1px solid #eeede8;text-align:center}tbody tr:hover{background:#F7F5F0}.pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#E4EDF4;color:var(--navy);font-size:9px;font-weight:750}.pill.alert{background:#FFE3D8;color:#B73500}.pill.vacation{background:#E3B505;color:#231B00;text-shadow:none}
 #tbody .pill:is(.absence-certificate,.absence-inss,.absence-license){background:var(--absence-color);color:#201A16;text-shadow:none}
 #tbody .pill.absence-certificate{color:#fff}
 body.dark.presence-view #tbody .pill.absence-certificate{color:#17231d}
@@ -228,6 +228,56 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
 .presence-bank-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin:0 0 12px;color:var(--ink);font-size:11px;font-weight:700}
 .presence-bank-legend span{display:inline-flex;align-items:center;gap:5px}
 .presence-bank-legend i{width:8px;height:8px;border-radius:50%;flex:none}
+</style><style>
+.analysis-scope{padding:9px 12px;margin:0 0 12px;border-left:3px solid var(--orange);background:var(--white);color:var(--ink);border-radius:6px;font-size:12px}
+#kpiMaxName{white-space:normal}
+</style><style>
+#tablewrap table{width:100%;min-width:0;max-width:100%;table-layout:fixed}
+#tablewrap th,#tablewrap td{padding:6px 2px;white-space:nowrap;font-size:inherit;letter-spacing:normal;overflow:hidden;text-overflow:ellipsis}
+#tablewrap .pill{font-size:inherit;padding:2px;white-space:nowrap;max-width:100%;box-sizing:border-box}
+</style><style>
+#insights .balance-comparison .presence-data{width:100%;table-layout:fixed;font-size:10px}
+#insights .balance-comparison th,#insights .balance-comparison td{padding:7px 3px;vertical-align:middle}
+#insights .balance-comparison tr>:nth-child(1){width:40%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#insights .balance-comparison tr>:nth-child(2),#insights .balance-comparison tr>:nth-child(4){width:4%;text-align:center}
+#insights .balance-comparison tr>:nth-child(3),#insights .balance-comparison tr>:nth-child(5){width:26%;text-align:center;font-variant-numeric:tabular-nums}
+#insights .balance-comparison td:nth-child(3),#insights .balance-comparison td:nth-child(5){white-space:nowrap}
+#insights .balance-comparison th{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){#insights .balance-comparison .presence-data{font-size:9px}}
+</style><style>
+#insights .balance-comparison tr>:nth-child(1){width:40%;text-align:left}
+#insights .balance-comparison tr>:nth-child(2),#insights .balance-comparison tr>:nth-child(4){width:28%;text-align:center;font-variant-numeric:tabular-nums}
+#insights .balance-comparison tr>:nth-child(3){width:4%;text-align:center}
+#insights .balance-comparison td:nth-child(2),#insights .balance-comparison td:nth-child(4){white-space:nowrap}
+.presence-view .attest-line-panel .attest-line-head{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);align-items:start;gap:12px;padding-right:28px}
+.presence-view .attest-line-panel .attest-line-meta{margin:0;min-width:0;text-align:right}
+.presence-view .attest-line-panel .presence-line-legend{align-items:center;justify-content:flex-end;margin:0 0 6px}
+.presence-view .attest-line-panel .attest-line-head h2{margin:0}
+@media(max-width:700px){.presence-view .attest-line-panel .attest-line-head{grid-template-columns:1fr}.presence-view .attest-line-panel .attest-line-meta{text-align:left}.presence-view .attest-line-panel .presence-line-legend{justify-content:flex-start}}
+</style><style>
+#insights .presence-leaders-table .presence-data{width:100%;table-layout:fixed;font-size:10px}
+#insights .presence-leaders-table th,#insights .presence-leaders-table td{padding:7px 4px;vertical-align:middle}
+#insights .presence-leaders-table tr>:first-child{width:48%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#insights .presence-leaders-table tr>:nth-child(2){width:32%;text-align:center;font-variant-numeric:tabular-nums}
+#insights .presence-leaders-table tr>:nth-child(3){width:20%;text-align:center;font-variant-numeric:tabular-nums}
+#insights .presence-leaders-table td:nth-child(2){white-space:nowrap}
+#insights .presence-leaders-table th{white-space:normal;overflow-wrap:anywhere}
+</style><style>
+#insights .weekday-insight-table .presence-data{width:100%;table-layout:fixed;font-size:10px}
+#insights .weekday-insight-table th,#insights .weekday-insight-table td{padding:7px 4px;vertical-align:middle}
+#insights .weekday-insight-table tr>:first-child{width:65%;text-align:left}
+#insights .weekday-insight-table tr>:last-child{width:35%;text-align:center;font-variant-numeric:tabular-nums}
+</style><style>.presence-view #supportChart .bar,.presence-view #periodChart .bar{background:#008000}</style><style>
+.presence-view .cards .presence-card-lock{display:none}
+.presence-view .cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.presence-view .card:has(#kpiMax){--accent:#008000}
+.presence-view .card:has(#kpiMax) .value{color:#008000;text-shadow:none}
+.presence-view .presence-absence-card{--accent:var(--orange);order:0}
+.presence-view .card:has(#kpiMax){order:4}
+.presence-view .presence-absence-card .value{color:var(--orange)}
+.presence-view .card:has(#kpiAbs){order:5}
+@media(max-width:1100px){.presence-view .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.presence-view .cards{grid-template-columns:1fr}}
 </style></head>
 <body class="login-required dark"><section id="loginGate" class="login-gate" aria-labelledby="loginTitle"><div class="login-box"><p class="login-kicker">Dashboard Corporativo | ABS</p><h1 id="loginTitle">Gestão de Absenteísmo</h1><p class="login-sub">Informe seu nome e selecione a área para continuar.</p><form id="loginForm" class="login-form" novalidate><div class="login-field"><label for="loginName">Nome</label><input id="loginName" type="text" placeholder="Digite seu primeiro nome" autocomplete="off" required></div><div class="login-field"><label for="loginArea">Área</label><select id="loginArea" required><option value="">Selecione a área</option><option value="REL. VAREJO">REL. VAREJO</option></select></div><p id="loginError" class="login-error" role="alert" aria-live="polite"></p><button id="loginSubmit" class="login-submit" type="submit" disabled>Acessar</button></form></div></section><main class="wrap" id="dashboard" tabindex="-1">
 <header class="top"><div><div class="eyebrow">Painel de acompanhamento</div><h1>Dashboard Executivo</h1><p class="sub">Gestão de Absenteísmo | ABS</p></div><div class="top-actions"><div class="upload-group"><label for="fileUpload" class="btn-upload">Anexar Base</label><input type="file" id="fileUpload" accept=".xlsx, .xls" style="display:none;"><span class="status" id="status">Aguardando arquivo</span></div><button type="button" id="themeToggle" class="theme-toggle" aria-label="Alternar para modo padrão" aria-pressed="true"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/><path d="M16.5 4.5v4M14.5 6.5h4"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
@@ -236,8 +286,13 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   <button type="button" id="viewPresence" aria-pressed="false">Visão Presença</button>
 </div>
 <section class="panel filters"><div class="filtergrid"><div class="filter"><label for="fPeriod">Período</label><select id="fPeriod" class="source-select" multiple disabled></select></div><div class="filter"><label for="fApoio">Apoio</label><select id="fApoio" class="source-select" multiple disabled></select></div><div class="filter"><label for="fColab">Colaborador</label><select id="fColab" class="source-select" multiple disabled></select></div><div class="filter" id="presenceInterFilter"><label for="fInter">Intercorrência</label><select id="fInter" class="source-select" multiple disabled></select><button type="button" class="presence-only presence-lock-button multi-trigger" data-lock-message="O filtro Intercorrência só está habilitado na Visão ABS." aria-label="Intercorrência bloqueada. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Intercorrência bloqueada</span></button></div><div class="actions-wrap"><button type="button" class="btn-clear" onclick="resetFilters()">Limpar filtros</button></div></div><div class="filter-note"><span>Selecione vários itens no menu. Nenhuma seleção equivale a Todos.</span></div></section>
-<section class="cards"><article class="panel card"><label>COLABORADORES</label><button type="button" class="leave-details-open presence-card-details" id="absPeopleDetailsOpen" aria-label="Ver detalhes de COLABORADORES" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiColab">0</div><div class="hint">COLAB. ÚNICOS - ABA CALCULADORA</div></article><article class="panel card presence-card-lock"><label>ATESTADOS</label><button type="button" class="leave-details-open" id="absCertificatesDetailsOpen" aria-label="Ver detalhes de ATESTADOS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Atestados só está habilitado na Visão ABS." aria-label="ATESTADOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAtest">0</div><div class="hint">CONTAGEM: DIAS ATESTADO</div></article><article class="panel card presence-card-lock"><label>AFASTAMENTOS</label><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Afastamentos só está habilitado na Visão ABS." aria-label="AFASTAMENTOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAfast">0</div><div class="hint">INSS E/OU LICENÇA MATERNIDADE · VER DETALHES</div><button type="button" id="leaveDetailsOpen" class="leave-details-open" aria-label="Ver detalhes dos afastamentos no recorte" aria-haspopup="dialog" aria-controls="leaveDetails"></button></article><article class="panel card"><label>DIAS ÚTEIS</label><button type="button" class="leave-details-open presence-card-details" id="absWorkdaysDetailsOpen" aria-label="Ver detalhes de DIAS ÚTEIS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiDias">0</div><div class="hint">CONTAGEM DE DIAS ÚTEIS PERÍODO</div></article><article class="panel card"><label>MAIOR ABS</label><button type="button" class="leave-details-open" id="maxAbsDetailsOpen" aria-label="Ver cálculo e detalhes do Maior ABS" aria-haspopup="dialog" aria-controls="maxAbsDetails"></button><button type="button" class="leave-details-open presence-only presence-card-details" id="presenceMaxDetailsOpen" aria-label="Ver detalhes de Maior Presença" aria-haspopup="dialog" aria-controls="absCardDetails" hidden></button><button type="button" class="abs-info-button presence-only" id="presenceMaxOpen" aria-label="Como é calculado o card Maior Presença" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiMax">0,00%</div><div class="hint" id="kpiMaxName">—</div></article><article class="panel card"><label>ABS GERAL</label><button type="button" class="leave-details-open presence-card-details" id="absGeneralDetailsOpen" aria-label="Ver detalhes de ABS GERAL" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="abs-info-button" id="absInfoOpen" aria-label="Informações sobre o cálculo do ABS Geral" aria-haspopup="dialog" aria-controls="absInfoModal">i</button><button type="button" class="abs-info-button presence-only" id="presenceGeneralOpen" aria-label="Como é calculado o card Presença Geral" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiAbs">0,00%</div><div class="hint" id="absHint">Intercorrências ÷ dias de exposição totais × 100</div></article></section>
-<section class="grid"><article class="panel chart"><div class="abs-bars-heading"><div><h2>ABS | APOIO</h2><p class="desc">Contagem em dias e taxa da CALCULADORA: Atestados em Azul | INSS em Laranja.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="supportChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart"><div class="abs-bars-heading"><div><h2>EVOLUÇÃO | PERÍODO</h2><p class="desc">Dias e % de ABS por tipo na CALCULADORA. Azul: atestados. Laranja: INSS.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="periodChart"><div class="empty">Aguardando arquivo...</div></div></article>
+<section class="cards"><article class="panel card"><label>COLABORADORES</label><button type="button" class="leave-details-open presence-card-details" id="absPeopleDetailsOpen" aria-label="Ver detalhes de COLABORADORES" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiColab">0</div><div class="hint">COLAB. ÚNICOS - ABA CALCULADORA</div></article><article class="panel card presence-card-lock"><label>ATESTADOS</label><button type="button" class="leave-details-open" id="absCertificatesDetailsOpen" aria-label="Ver detalhes de ATESTADOS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Atestados só está habilitado na Visão ABS." aria-label="ATESTADOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAtest">0</div><div class="hint">CONTAGEM: DIAS ATESTADO</div></article><article class="panel card presence-card-lock"><label>AFASTAMENTOS</label><button type="button" class="presence-only presence-lock-button" data-lock-message="O card Afastamentos só está habilitado na Visão ABS." aria-label="AFASTAMENTOS bloqueado. Disponível na Visão ABS." hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Somente na Visão ABS</span></button><div class="value" id="kpiAfast">0</div><div class="hint">INSS E/OU LICENÇA MATERNIDADE · VER DETALHES</div><button type="button" id="leaveDetailsOpen" class="leave-details-open" aria-label="Ver detalhes dos afastamentos no recorte" aria-haspopup="dialog" aria-controls="leaveDetails"></button></article><article class="panel card"><label>DIAS ÚTEIS</label><button type="button" class="leave-details-open presence-card-details" id="absWorkdaysDetailsOpen" aria-label="Ver detalhes de DIAS ÚTEIS" aria-haspopup="dialog" aria-controls="absCardDetails"></button><div class="value" id="kpiDias">0</div><div class="hint">CONTAGEM DE DIAS ÚTEIS PERÍODO</div></article><article class="panel card"><label>MAIOR ABS MENSAL</label><button type="button" class="leave-details-open" id="maxAbsDetailsOpen" aria-label="Ver cálculo e detalhes do Maior ABS" aria-haspopup="dialog" aria-controls="maxAbsDetails"></button><button type="button" class="leave-details-open presence-only presence-card-details" id="presenceMaxDetailsOpen" aria-label="Ver detalhes de Maior Presença" aria-haspopup="dialog" aria-controls="absCardDetails" hidden></button><button type="button" class="abs-info-button presence-only" id="presenceMaxOpen" aria-label="Como é calculado o card Maior Presença" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiMax">0,00%</div><div class="hint" id="kpiMaxName">—</div></article><article class="panel card"><label>ABS GERAL</label><button type="button" class="leave-details-open presence-card-details" id="absGeneralDetailsOpen" aria-label="Ver detalhes de ABS GERAL" aria-haspopup="dialog" aria-controls="absCardDetails"></button><button type="button" class="abs-info-button" id="absInfoOpen" aria-label="Informações sobre o cálculo do ABS Geral" aria-haspopup="dialog" aria-controls="absInfoModal">i</button><button type="button" class="abs-info-button presence-only" id="presenceGeneralOpen" aria-label="Como é calculado o card Presença Geral" aria-haspopup="dialog" aria-controls="presenceInfo" hidden>i</button><div class="value" id="kpiAbs">0,00%</div><div class="hint" id="absHint">Intercorrências ÷ dias de exposição totais × 100</div></article><article class="panel card presence-only presence-absence-card" hidden>
+<label>MAIOR AUSÊNCIA</label>
+<button type="button" class="leave-details-open presence-card-details" id="presenceAbsenceDetailsOpen" aria-label="Ver detalhes de Maior Ausência" aria-haspopup="dialog" aria-controls="absCardDetails"></button>
+<div class="value" id="kpiPresenceAbsence">—</div>
+<div class="hint" id="kpiPresenceAbsenceName">—</div>
+</article></section>
+<p id="analysisScope" class="analysis-scope" role="status" hidden></p><section class="grid"><article class="panel chart"><div class="abs-bars-heading"><div><h2>ABS | APOIO</h2><p class="desc">Dias e taxa da CALCULADORA. Escala relativa ao maior resultado exibido.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="supportChart"><div class="empty">Aguardando arquivo...</div></div></article><article class="panel chart"><div class="abs-bars-heading"><div><h2>EVOLUÇÃO | PERÍODO</h2><p class="desc">Dias e taxa mensal da CALCULADORA. Escala relativa ao maior resultado exibido.</p></div><div class="abs-bars-legend"><span>Atestado <i style="background:#000080"></i></span><span>INSS <i style="background:var(--orange)"></i></span></div></div><div class="bars" id="periodChart"><div class="empty">Aguardando arquivo...</div></div></article>
 <article class="panel chart attest-line-panel" aria-labelledby="attestLineTitle">
   <div class="attest-line-head">
     <div>
@@ -251,13 +306,10 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
         <span class="attest-line-legend-item" id="attestLegendInss">INSS <span class="attest-line-legend-dot inss" aria-hidden="true"></span></span>
       </div>
       <div class="attest-line-legend presence-line-legend presence-only" hidden role="group" aria-label="Legenda de presença">
-        <span class="attest-line-legend-item">Trabalharam sem intercorrência <span class="attest-line-legend-dot present" aria-hidden="true"></span></span>
-        <span aria-hidden="true">|</span>
-        <span class="attest-line-legend-item">Trabalharam e tiveram atestado <span class="attest-line-legend-dot certificate" aria-hidden="true"></span></span>
-        <span aria-hidden="true">|</span>
-        <span class="attest-line-legend-item">Trabalharam e tiveram afastamento pelo INSS <span class="attest-line-legend-dot inss" aria-hidden="true"></span></span>
-        <span aria-hidden="true">|</span>
-        <span class="attest-line-legend-item">Trabalharam e também tiveram férias <span class="attest-line-legend-dot vacation" aria-hidden="true"></span></span>
+        <span class="attest-line-legend-item">Sem intercorrência <span class="attest-line-legend-dot" style="background:#008000" aria-hidden="true"></span></span>
+        <span class="attest-line-legend-item">ATESTADO e/ou INSS <span class="attest-line-legend-dot" style="background:#FF4E05" aria-hidden="true"></span></span>
+        <span class="attest-line-legend-item">Atestado, INSS e Férias <span class="attest-line-legend-dot" style="background:#8B5CF6" aria-hidden="true"></span></span>
+        <span class="attest-line-legend-item">férias <span class="attest-line-legend-dot" style="background:#E3B505" aria-hidden="true"></span></span>
       </div>
       <p class="attest-line-scope" id="attestLineScope" aria-live="polite">Total do recorte</p>
     </div>
@@ -289,7 +341,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
       <div class="presence-work-select">
         <select id="presenceWorkMetric" class="multi-trigger">
           <option value="hours">Horas trabalhadas</option>
-          <option value="days">Dias trabalhados</option>
+          <option value="days">Dias trabalhados da equipe</option>
           <option value="average">Horas por dia trabalhado</option>
         </select>
       </div>
@@ -298,13 +350,13 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   </article>
   <article class="panel chart">
     <h2>BANCO DE HORAS | APOIO</h2>
-    <p class="desc">Selecione a seta para ver os saldos individuais do último fechamento do recorte.</p>
-    <div class="presence-bank-legend" role="group" aria-label="Legenda do banco de horas"><span>Horas negativas <i style="background:#EC5800" aria-hidden="true"></i></span><span>Horas positivas <i style="background:#008000" aria-hidden="true"></i></span></div>
+    <p class="desc">Selecione a seta para ver os saldos individuais do último fechamento do recorte. A variação compara os dois últimos períodos selecionados.</p>
+    <div class="presence-bank-legend" role="group" aria-label="Legenda do banco de horas"><span>Horas positivas <i style="background:#008000" aria-hidden="true"></i></span><span>Horas negativas <i style="background:#EC5800" aria-hidden="true"></i></span></div>
     <div id="presenceBankReport"><div class="empty">Aguardando arquivo...</div></div>
   </article>
 </section>
 <section class="panel insights"><h2>INSIGHTS SOBRE O PERÍODO</h2><div class="insightgrid" id="insights"><div class="empty">Aguardando arquivo...</div></div></section>
-<section class="panel full"><div class="tablehead"><div><h2>RELATÓRIO</h2><p class="desc" style="margin-bottom:0">Registros da aba RESULTADO APOIO correspondentes aos filtros selecionados.</p></div><span id="rowCount" class="desc">0 registros</span></div><div class="tablewrap" id="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"><tr><td class="empty" colspan="15">Aguardando arquivo...</td></tr></tbody></table></div></section>
+<section class="panel full"><div class="tablehead"><div><h2>RELATÓRIO</h2><p class="desc" style="margin-bottom:0">Registros da aba RESULTADO APOIO correspondentes aos filtros selecionados.</p></div><span id="rowCount" class="desc">0 registros</span></div><div class="tablewrap" id="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"><tr><td class="empty" colspan="16">Aguardando arquivo...</td></tr></tbody></table></div></section>
 <footer class="footer"><span class="credit" id="credit">Fonte: aguardando arquivo...<br>Desenvolvido por Marcos Vasconcelos - Analista Dados PL - Varejo</span><button class="btn pdf" id="pdf">EXTRAIR RELATÓRIO</button></footer>
 <dialog id="leaveDetails" class="info-dialog presence-info-dialog" aria-labelledby="leaveDetailsTitle">
   <button type="button" class="info-close" id="leaveDetailsClose" aria-label="Fechar detalhes de afastamentos">×</button>
@@ -346,7 +398,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
       <tbody id="maxAbsDetailsBody"></tbody>
     </table>
   </div>
-  <p class="info-note"><b>OBSERVAÇÃO.</b> O card compara as taxas de cada colaborador em cada período da aba “CALCULADORA”. Se você marcar vários meses, ele mostra a maior taxa individual encontrada em um desses meses. Se houver empate, a tabela lista todos os colaboradores e períodos que atingiram a maior taxa.</p>
+  <p class="info-note"><b>OBSERVAÇÃO.</b> O card compara as taxas de cada colaborador em cada período da aba “CALCULADORA”. Se você marcar vários meses, ele mostra a maior taxa individual encontrada em um desses meses. O ranking usa a taxa acumulada nos meses selecionados, por isso pode mostrar outro percentual. Se houver empate, a tabela lista todos os colaboradores e períodos que atingiram a maior taxa.</p>
 </dialog>
 <dialog id="presenceInfo" class="info-dialog presence-info-dialog" aria-labelledby="presenceInfoTitle">
   <button type="button" class="info-close" id="presenceInfoClose" aria-label="Fechar explicação">×</button>
@@ -395,22 +447,19 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   </div>
   <div id="presenceInfoWork" hidden>
     <h3>CONCEITO</h3>
-    <p>Cada barra representa um mês. No seletor “Medida”, você pode ver o total de horas, o total de dias ou a média de horas por dia, conforme o recorte dos filtros e a seleção no ranking.</p>
-
+    <p>Cada barra apresenta uma medida mensal da equipe, conforme os filtros e a seleção no ranking.</p>
     <h3>HORAS TRABALHADAS</h3>
-    <p>Somamos as horas registradas na coluna “HORA TRABALHADA MÊS” de cada colaborador naquele mês. Se uma pessoa registrou 160 h e outra 48 h, o gráfico mostra:</p>
+    <p>Soma das horas da coluna “HORA TRABALHADA MÊS” da aba “RESULTADO APOIO”, uma vez por pessoa e mês.</p>
     <div class="info-example">160 h + 48 h = 208 h</div>
-
-    <h3>DIAS TRABALHADOS</h3>
-    <p>Somamos os dias da coluna “DIAS TRABALHADO”. Se as mesmas duas pessoas trabalharam 20 e 8 dias, respectivamente, o total do mês fica assim:</p>
-    <div class="info-example">20 dias + 8 dias = 28 dias</div>
-
+    <h3>DIAS TRABALHADOS DA EQUIPE</h3>
+    <p>Esta opção apresenta os mesmos dias da Evolução por Período, com dados da aba “CALCULADORA”. O primeiro número é a exposição após descontar atestados e INSS; o segundo é a exposição total do mês no recorte.</p>
+    <div class="info-formula">(EXPOSIÇÃO − ATESTADOS − DIAS INSS) / EXPOSIÇÃO TOTAL</div>
+    <div class="info-example">945 − 30 − 23 = 892 dias · Resultado exibido = 892 / 945 dias</div>
     <h3>HORAS POR DIA TRABALHADO</h3>
-    <p>Dividimos o total de horas pelo total de dias, usando os registros mensais com horas informadas e pelo menos um dia trabalhado. No mesmo exemplo:</p>
-    <div class="info-formula">TOTAL DE HORAS ÷ TOTAL DE DIAS TRABALHADOS</div>
-    <div class="info-example">208 h ÷ 28 dias ≈ 7 h 26 min por dia</div>
-
-    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Os valores vêm da aba “RESULTADO APOIO”. O total mensal de cada colaborador entra uma vez, mesmo quando há várias linhas de intercorrência. Em “Dias trabalhados”, o gráfico soma os dias de cada pessoa. Se duas pessoas trabalham na mesma data, são dois dias na soma da equipe.</p>
+    <p>A média mantém a relação entre horas e dias efetivamente informados em “RESULTADO APOIO”, usando registros com horas informadas e dias trabalhados positivos.</p>
+    <div class="info-formula">HORAS INFORMADAS ÷ DIAS TRABALHADOS INFORMADOS</div>
+    <div class="info-example">208 h ÷ 28 dias trabalhados = aproximadamente 7 h 26 min por dia</div>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> A opção de dias usa a mesma regra da Evolução, exibindo os volumes sem percentual. O valor após descontos segue o conceito de exposição da CALCULADORA. A média de horas por dia usa os dias trabalhados da folha. O card Dias Úteis conta cada mês uma vez.</p>
   </div>
   <div id="presenceInfoApoio" hidden>
     <h3>CONCEITO</h3>
@@ -421,6 +470,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
     <p>Se o apoio somou 126 dias de exposição, com 1 dia de atestado e 21 dias de INSS, sobram 104 dias para o cálculo.</p>
     <div class="info-example">104 ÷ 126 × 100 = 82,54%</div>
     <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Os valores vêm da aba “CALCULADORA”. Os dias úteis de férias já foram descontados da exposição.</p>
+<p>Os tons de verde usam a mesma escala nos dois gráficos: taxas maiores recebem verde mais forte e taxas menores recebem verde mais claro. A escala de cores acompanha o recorte atual; o comprimento da barra continua representando o percentual de 0 a 100%.</p>
   </div>
   <div id="presenceInfoEvolucao" hidden>
     <h3>CONCEITO</h3>
@@ -431,26 +481,29 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
     <p>Em setembro, foram 100 dias de exposição e 5 dias de atestado. Em outubro, foram 120 dias de exposição e 12 dias de INSS.</p>
     <div class="info-example">Setembro: 95,00% · Outubro: 90,00%</div>
     <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> A comparação usa os totais da “CALCULADORA” de cada mês. Se você selecionar alguém no ranking, as barras mostram os resultados dessa pessoa.</p>
+<p>Os tons de verde usam a mesma escala nos dois gráficos: taxas maiores recebem verde mais forte e taxas menores recebem verde mais claro. A escala de cores acompanha o recorte atual; o comprimento da barra continua representando o percentual de 0 a 100%.</p>
   </div>
   <div id="presenceInfoLinha" hidden>
     <h3>CONCEITO</h3>
-    <p>O gráfico conta quem teve horas ou dias trabalhados no mês. A linha azul-clara mostra quem não teve intercorrência. A azul-escura mostra quem também teve atestado, a laranja mostra quem também teve afastamento pelo INSS e a amarela mostra quem também teve férias no mês.</p>
+    <p>A CALCULADORA identifica os colaboradores e períodos. A RESULTADO APOIO confirma trabalho registrado e os motivos do mês. Cada pessoa ocupa uma única linha.</p>
+    <h3>AS QUATRO LINHAS</h3>
+    <p>Verde: trabalhou sem atestado, INSS ou férias. Laranja: trabalhou e teve atestado e/ou INSS, sem férias. Amarela: trabalhou e teve férias, sem atestado ou INSS. Roxa: trabalhou e teve férias junto com atestado e/ou INSS.</p>
     <h3>COMO O GRÁFICO CALCULA</h3>
-    <div class="info-formula">UMA CONTAGEM POR COLABORADOR, CATEGORIA E MÊS</div>
+    <div class="info-formula">UMA PESSOA POR CATEGORIA E MÊS · SOMA DAS QUATRO LINHAS = TOTAL PRESENÇAS</div>
     <h3>EXEMPLO PRÁTICO</h3>
-    <p>Se quatro pessoas trabalharam no mês, duas sem intercorrência, uma com atestado e uma que também tirou férias, a tarja mostra quatro pessoas.</p>
-    <div class="info-example">2 sem intercorrência · 1 com atestado · 0 com INSS · 1 com férias · Total presenças = 4</div>
-    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> A mesma pessoa pode aparecer em mais de uma linha se tiver motivos diferentes no mês. A tarja conta cada pessoa que trabalhou uma única vez, inclusive quem teve algum motivo sem linha própria, como licença. Abra “Sem registro presença” para ver, por mês, quem ficou fora do total e qual motivo consta na aba “RESULTADO APOIO”. Se houver uma pessoa selecionada no filtro ou no ranking, o gráfico mostra apenas os registros dela.</p>
+    <p>Uma pessoa que trabalhou, teve atestado e férias entra apenas na linha roxa. Para entrar nessa linha, basta ter férias junto com atestado ou INSS; os três motivos não precisam ocorrer simultaneamente.</p>
+    <div class="info-example">2 na verde + 1 na laranja + 1 na amarela + 1 na roxa = 5 presenças</div>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> A distribuição considera os três motivos analisados: atestado, INSS e férias. Outros motivos não criam linhas adicionais. Atestado mantém a regra de dia útil sem feriado. Quem não tem trabalho registrado aparece em “Sem registro presença”. Filtros e seleção no ranking delimitam o recorte.</p>
   </div>
   <div id="presenceInfoVolume" hidden>
     <h3>CONCEITO</h3>
-    <p>A rosca mostra duas contagens de colaboradores únicos na aba “RESULTADO APOIO”: pessoas com trabalho registrado e pessoas com férias no recorte.</p>
+    <p>A rosca apresenta o volume de pessoas únicas com trabalho registrado e de pessoas com férias, na aba “RESULTADO APOIO”. As legendas e o destaque mostram as quantidades de pessoas.</p>
     <h3>COMO O GRÁFICO CALCULA</h3>
-    <div class="info-formula">PARTICIPAÇÃO DA CATEGORIA = CONTAGEM DA CATEGORIA ÷ SOMA DAS DUAS CONTAGENS × 100</div>
+    <div class="info-formula">UMA CONTAGEM POR PESSOA E CATEGORIA NO RECORTE</div>
     <h3>EXEMPLO PRÁTICO</h3>
-    <p>Se 8 pessoas trabalharam e 2 tiveram férias, a rosca usa 10 como total das categorias.</p>
-    <div class="info-example">Presentes: 8 ÷ 10 = 80% · Férias: 2 ÷ 10 = 20%</div>
-    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Quem trabalhou e tirou férias no recorte pode aparecer nas duas fatias. Por isso, o total no centro pode ser maior que o número de pessoas únicas da equipe.</p>
+    <p>Com 8 pessoas com trabalho registrado e 2 com férias, o total por categorias é 10.</p>
+    <div class="info-example">Presentes = 8 pessoas · Férias = 2 pessoas · Total por categorias = 10</div>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Quem trabalhou e tirou férias no recorte pode aparecer nas duas fatias. O total central pode superar a quantidade de pessoas únicas. A contagem acompanha os filtros e a seleção no ranking.</p>
   </div>
   <div id="presenceInfoRanking" hidden>
     <h3>CONCEITO</h3>
@@ -481,6 +534,10 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
     <p>Se uma pessoa tem −3 h e outra tem +5 h, o apoio mostra 3 h de débito e 5 h de crédito. Abra a seta ao lado do apoio para ver os saldos individuais.</p>
     <div class="info-example">Débito: −3 h · Crédito: +5 h</div>
     <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> O saldo é a posição no fechamento do mês. No gráfico, cada lado é exibido separadamente, sem compensar créditos e débitos.</p>
+    <h3>COMPARAÇÃO ENTRE PERÍODOS</h3>
+    <p>O gráfico compara o último fechamento com o período anterior disponível nos filtros, por apoio e por colaborador. Saldo é o total positivo menos o total negativo. A variação também detalha separadamente horas negativas e positivas.</p>
+    <div class="info-example">Saldo anterior = −10 h · Saldo atual = −6 h · Aumento do saldo = +4 h · Redução das horas negativas = 4 h</div>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Os períodos comparados aparecem no texto. Selecione pelo menos dois períodos. Saldos ausentes não são tratados como zero. Mudanças de composição da equipe são sinalizadas.</p>
   </div>
   <div id="absChartInfoApoio" hidden>
     <h3>CONCEITO</h3>
@@ -514,13 +571,13 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
   </div>
   <div id="absChartInfoVolume" hidden>
     <h3>CONCEITO</h3>
-    <p>A rosca mostra a participação de cada tipo no volume do recorte da aba “RESULTADO APOIO”. Atestado conta registros em dias úteis com “FERIADO = NÃO”. INSS usa a coluna “DIAS INSS”.</p>
+    <p>A rosca mostra o volume de pessoas únicas por intercorrência no recorte da aba “RESULTADO APOIO”. Os números das legendas e do centro indicam pessoas, com uma contagem por pessoa e tipo.</p>
     <h3>COMO O GRÁFICO CALCULA</h3>
-    <div class="info-formula">PARTICIPAÇÃO DO TIPO = VOLUME DO TIPO ÷ SOMA DOS VOLUMES × 100</div>
+    <div class="info-formula">VOLUME DO TIPO = PESSOAS ÚNICAS COM A INTERCORRÊNCIA NO RECORTE</div>
     <h3>EXEMPLO PRÁTICO</h3>
-    <p>Se o recorte tem 6 dias de atestado, 3 dias de INSS e 1 registro de férias, o centro mostra um total de 10.</p>
-    <div class="info-example">Atestado: 60% · INSS: 30% · Férias: 10%</div>
-    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Para os demais tipos, o gráfico conta registros. Passe o cursor ou selecione uma fatia para conferir a contagem e a participação dela.</p>
+    <p>Se 2 pessoas tiveram atestado e 1 teve férias, as legendas mostram Atestado 2 e Férias 1. Quem aparece nos dois motivos entra uma vez em cada categoria.</p>
+    <div class="info-example">Atestado = 2 pessoas · Férias = 1 pessoa · Total por categorias = 3</div>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> O centro soma as contagens das categorias e pode superar o total de pessoas únicas. Atestado considera dias úteis com “FERIADO = NÃO”. INSS conta pessoas. Férias contextualiza ausências e não entra no ABS. Passe o cursor ou clique em uma categoria para consultar o volume.</p>
   </div>
   <div id="absChartInfoRanking" hidden>
     <h3>CONCEITO</h3>
@@ -530,7 +587,7 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
     <h3>EXEMPLO PRÁTICO</h3>
     <p>Com 2 dias de ABS em 20 dias de exposição, o colaborador aparece com 2 dias e uma taxa de 10,00%.</p>
     <div class="info-example">2 ÷ 20 × 100 = 10,00%</div>
-    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Sem filtro de Intercorrência, o volume vem da “CALCULADORA”. Com Atestado ou INSS selecionado, usa os registros válidos de atestado ou os dias de INSS do “RESULTADO APOIO”. O ranking mostra até 10 nomes com taxa acima de 0,00%. Ao clicar em um nome, os gráficos e o relatório usam o recorte dessa pessoa.</p>
+    <p class="info-note"><b>INFORMAÇÃO IMPORTANTE.</b> Sem filtro de Intercorrência, o volume vem da “CALCULADORA”. Com Atestado ou INSS selecionado, usa “ATESTADOS” e/ou “DIAS INSS” da mesma aba “CALCULADORA”. O ranking mostra até 10 nomes com taxa acima de 0,00%. Ao clicar em um nome, os gráficos e o relatório usam o recorte dessa pessoa.</p>
   </div>
 </dialog>
 <div class="info-modal" id="absInfoModal" hidden>
@@ -623,13 +680,13 @@ body.dark.presence-view .presence-work-select select{color-scheme:dark}
 </main>
 <script>
 (()=>{'use strict';
-const COLS=['PERÍODO','APOIO','COLABORADOR','DATA','DIA SEMANA','FERIADO','INTERCORRÊNCIA','LICENÇA','FÉRIAS','HORAS TRABALHADA','AUSÊNCIAS','DIAS TRABALHADO','DIAS INSS','DIAS FÉRIAS','SALDO BH'];
-const ALIASES={'PERÍODO':['PERIODO','COMPETENCIA','MÊS','MES'],'APOIO':['EQUIPE','SUPERVISÃO','SUPERVISAO'],'COLABORADOR':['NOME','FUNCIONÁRIO','FUNCIONARIO'],'DATA':['DT'],'DIA SEMANA':['DIA DA SEMANA','DIA_SEMANA'],'FERIADO':['É FERIADO','E FERIADO'],'INTERCORRÊNCIA':['INTERCORRENCIA','OCORRÊNCIA','OCORRENCIA'],'LICENÇA':['LICENCA'],'FÉRIAS':['FERIAS'],'HORAS TRABALHADA':['HORAS TRABALHADAS','HORA TRABALHADA MÊS','HORA TRABALHADA'],'AUSÊNCIAS':['AUSENCIA','FALTAS'],'DIAS TRABALHADO':['DIAS TRABALHADOS'],'DIAS ÚTEIS PERÍODO':['DIAS ÚTEIS 1','DIAS UTEIS 1'],'DIAS DE EXPOSIÇÃO':['DIAS DE EXPOSICAO'],'ATESTADOS':['ATESTADO'],'% ABS':['%ABS']};
-let base={apoio:[],calc:[]},filename='';const $=id=>document.getElementById(id),norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' '),fmt=(n,d=0)=>Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const COLS=['PERÍODO','APOIO','COLABORADOR','DATA','DIA SEMANA','FERIADO','INTERCORRÊNCIA','LICENÇA','FÉRIAS','HORAS TRABALHADA','AUSÊNCIAS','DIAS TRABALHADO','DIAS INSS','DIAS FÉRIAS','SALDO BH','DESLIGADO'];
+const ALIASES={'DESLIGADO':['DESLIAGADO'],'PERÍODO':['PERIODO','COMPETENCIA','MÊS','MES'],'APOIO':['EQUIPE','SUPERVISÃO','SUPERVISAO'],'COLABORADOR':['NOME','FUNCIONÁRIO','FUNCIONARIO'],'DATA DE DESLIGAMENTO':['DATA DESLIGAMENTO','DT DESLIGAMENTO','DATA DEMISSÃO','DATA DEMISSAO','DESLIGAMENTO'],'DATA':['DT'],'DIA SEMANA':['DIA DA SEMANA','DIA_SEMANA'],'FERIADO':['É FERIADO','E FERIADO'],'INTERCORRÊNCIA':['INTERCORRENCIA','OCORRÊNCIA','OCORRENCIA'],'LICENÇA':['LICENCA'],'FÉRIAS':['FERIAS'],'HORAS TRABALHADA':['HORAS TRABALHADAS','HORA TRABALHADA MÊS','HORA TRABALHADA'],'AUSÊNCIAS':['AUSENCIA','FALTAS'],'DIAS TRABALHADO':['DIAS TRABALHADOS'],'DIAS ÚTEIS PERÍODO':['DIAS ÚTEIS 1','DIAS UTEIS 1'],'DIAS DE EXPOSIÇÃO':['DIAS DE EXPOSICAO'],'ATESTADOS':['ATESTADO'],'% ABS':['%ABS']};
+let base={apoio:[],calc:[],desligamentos:null},filename='';const $=id=>document.getElementById(id),norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' '),fmt=(n,d=0)=>Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 function idx(headers,name,extra=[]){const h=headers.map(norm),names=[name,...(ALIASES[name]||[]),...extra].map(norm);return h.findIndex(x=>names.includes(x))}
 function records(sheet,required,headerFields=['PERÍODO','COLABORADOR','INTERCORRÊNCIA'],sheetName='RESULTADO GERAL'){const arr=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true});const headerRow=arr.slice(0,20).findIndex(row=>headerFields.every(name=>idx(row,name)>=0));if(headerRow<0)throw Error(`A aba ${sheetName} não contém os cabeçalhos esperados: ${headerFields.join(', ')}.`);const head=arr[headerRow],map={};required.forEach(name=>map[name]=idx(head,name));return arr.slice(headerRow+1).filter(row=>row.some(value=>value!==''&&value!=null)).map(row=>{const record={};required.forEach(name=>record[name]=map[name]>=0?(row[map[name]]??''):'');return record})}
 function asDate(v){if(v instanceof Date&&!isNaN(v))return v.toLocaleDateString('pt-BR');if(typeof v==='number'&&window.XLSX){const x=XLSX.SSF.parse_date_code(v);if(x)return new Date(x.y,x.m-1,x.d).toLocaleDateString('pt-BR')}return String(v??'')}
-function readSupport(sheet){return records(sheet,[...COLS,'REGISTRO'],['PERÍODO','APOIO','COLABORADOR','INTERCORRÊNCIA'],'RESULTADO APOIO').map(record=>{record.DATA=asDate(record.DATA);return record})}
+function readSupport(sheet){return records(sheet,[...COLS,'REGISTRO'],['PERÍODO','APOIO','COLABORADOR','INTERCORRÊNCIA'],'RESULTADO APOIO').map(record=>{record.DATA=asDate(record.DATA);record.DESLIGADO=asDate(record.DESLIGADO);return record})}
 function periodList(){return [...new Set([...base.apoio.map(x=>String(x['PERÍODO']||'')),...base.calc.map(x=>String(x['PERÍODO']||''))].filter(Boolean))].sort(periodCompare)}
 function periodParts(s){const n=norm(s),months=['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'],m=n.match(/(JANEIRO|FEVEREIRO|MARCO|ABRIL|MAIO|JUNHO|JULHO|AGOSTO|SETEMBRO|OUTUBRO|NOVEMBRO|DEZEMBRO).*?(\d{4})/);return m?{year:Number(m[2]),month:months.indexOf(m[1])}:null}function periodIndex(s){const p=periodParts(s);return p?p.year*12+p.month:Number.POSITIVE_INFINITY}function periodCompare(a,b){const pa=periodParts(a),pb=periodParts(b);if(pa&&pb)return pa.year-pb.year||pa.month-pb.month;if(pa)return-1;if(pb)return 1;return String(a).localeCompare(String(b),'pt-BR',{numeric:true})}function periodYear(s){const p=periodParts(s);return p?String(p.year):'Outros'}function eventColorKey(name){const n=norm(name);if(n==='ATESTADO')return'orange';if(n==='FERIAS')return'vacation';if(n.includes('INSS'))return'navy';if(n.includes('LICENCA MATERNIDADE'))return'pink';return'default'}
 function selected(id){return [...$(id).selectedOptions].map(x=>x.value)}function matches(x){return (!selected('fPeriod').length||selected('fPeriod').includes(String(x['PERÍODO'])))&&(!selected('fApoio').length||selected('fApoio').includes(String(x.APOIO)))&&(!selected('fColab').length||selected('fColab').includes(String(x.COLABORADOR)))}
@@ -640,6 +697,7 @@ function calcPeople(calc){return calc.filter(x=>x.APOIO&&norm(x.APOIO)!=='TOTAL'
 function getDiasUteis1(period){const row=base.calc.find(x=>x['PERÍODO']===period&&numericValue(x['DIAS ÚTEIS PERÍODO'])!==null);return row?numericValue(row['DIAS ÚTEIS PERÍODO'])||0:0}
 function uniqueDays(calc){return uniq(calcPeople(calc).map(x=>x['PERÍODO'])).reduce((n,p)=>n+getDiasUteis1(p),0)}function calcExposure(calc){return calcPeople(calc).reduce((n,r)=>n+(numericValue(r['DIAS DE EXPOSIÇÃO'])||0),0)}function rate(count,calc){const exposure=calcExposure(calc);return exposure?count/exposure*100:0}function selectedAbsDays(people, selectedEvents) {
   const types = monthlyAbsSelection(selectedEvents);
+  if (!types.length) return null;
   const totals = types.map(({countField}) => {
     const values = people.map(row => numericValue(row[countField]));
     if (people.length && values.every(value => value === null)) return null;
@@ -719,7 +777,7 @@ function cardIntercorrencias(rows) {
   return {certificates, inss, total: certificates + inss};
 }
 
-function eventCounts(rows){const totals=new Map();rows.filter(x=>norm(x['INTERCORRÊNCIA'])!=='ATESTADO').forEach(x=>{const name=String(x['INTERCORRÊNCIA']||'Não informado');totals.set(name,(totals.get(name)||0)+1)});const atestados=cardAtestados(rows);if(atestados)totals.set('ATESTADO',atestados);return totals}function shortName(name){const parts=String(name).trim().split(/\s+/);return parts.length>1?parts[0]+' '+parts[parts.length-1]:parts[0]}function setCard(id,val){$(id).textContent=val}function pct(v){return fmt((v||0)*100,2)+'%'}function render(){updateDropdowns();if(presenceViewActive){renderPresence();return}const s=filteredSupport(),inc=s.filter(hasEvent),c=filteredCalc(),k=calcBase(inc,c),afast=cardAfastamentos(inc),atestados=cardAtestados(inc),rank=rankRows(inc,c,Infinity),maxAbs=highestIndividualAbs(c,selected('fInter'));setCard('kpiAbs',formatAbsGeneral(k.abs));setCard('absHint',k.totalInter===null?'Coluna do tipo selecionado indisponível na CALCULADORA':`${fmt(k.totalInter)} intercorrências ÷ ${fmt(k.exposureTotal)} dias de exposição × 100`);setCard('kpiAtest',fmt(atestados));setCard('kpiColab',fmt(uniquePeople(c)));setCard('kpiDias',fmt(k.diasUteisCard));setCard('kpiAfast',fmt(afast));setCard('kpiMax',pct(maxAbs.rate));setCard('kpiMaxName',maxAbs.name?shortName(maxAbs.name)+(maxAbs.ties?' + '+maxAbs.ties:''):'—');$('status').textContent=`${fmt(s.length)} registros no recorte`;$('status').style.color='';renderRank(rankForFilters(inc, c, rank));renderAbsChartsAndReport(s,c)}function groupRate(rows,calc,key){const names=[...new Set(calcPeople(calc).map(x=>String(x[key]||'Não informado')))];return names.map(name=>{const cc=calc.filter(x=>String(x[key]||'Não informado')===name),count=calcOccurrenceTotal(cc);return {name,count,rate:rate(count,cc)}}).sort((a,b)=>b.rate-a.rate)}
+function eventCounts(rows){const totals=new Map();rows.filter(x=>norm(x['INTERCORRÊNCIA'])!=='ATESTADO').forEach(x=>{const name=String(x['INTERCORRÊNCIA']||'Não informado');totals.set(name,(totals.get(name)||0)+1)});const atestados=cardAtestados(rows);if(atestados)totals.set('ATESTADO',atestados);return totals}function shortName(name){const parts=String(name).trim().split(/\s+/);return parts.length>1?parts[0]+' '+parts[parts.length-1]:parts[0]}function setCard(id,val){$(id).textContent=val}function pct(v){return fmt((v||0)*100,2)+'%'}function render(){updateDropdowns();if(presenceViewActive){renderPresence();return}const s=filteredSupport(),inc=s.filter(hasEvent),c=filteredCalc(),k=calcBase(inc,c),afast=cardAfastamentos(inc),atestados=cardAtestados(inc),rank=rankRows(inc,c,Infinity),maxAbs=highestIndividualAbs(c,selected('fInter'));setCard('kpiAbs',formatAbsGeneral(k.abs));setCard('absHint',k.totalInter===null?(!monthlyAbsSelection(selected('fInter')).length?'ABS considera somente Atestado e INSS; férias contextualiza ausências':'Coluna do tipo selecionado indisponível na CALCULADORA'):`${fmt(k.totalInter)} intercorrências ÷ ${fmt(k.exposureTotal)} dias de exposição × 100`);setCard('kpiAtest',fmt(atestados));setCard('kpiColab',fmt(uniquePeople(c)));setCard('kpiDias',fmt(k.diasUteisCard));setCard('kpiAfast',fmt(afast));setCard('kpiMax',formatAbsGeneral(maxAbs.rate));setCard('kpiMaxName',maxAbs.name?shortName(maxAbs.name)+(maxAbs.ties?' + '+maxAbs.ties:'')+' · '+uniq(maxAbs.leaders[0].entries.map(entry=>entry.period)).join(', '):'—');$('status').textContent=`${fmt(s.length)} registros no recorte`;$('status').style.color='';renderRank(rankForFilters(inc, c, rank));renderAbsChartsAndReport(s,c)}function groupRate(rows,calc,key){const names=[...new Set(calcPeople(calc).map(x=>String(x[key]||'Não informado')))];return names.map(name=>{const cc=calc.filter(x=>String(x[key]||'Não informado')===name),count=calcOccurrenceTotal(cc);return {name,count,rate:rate(count,cc)}}).sort((a,b)=>b.rate-a.rate)}
 const monthlyAbsTypes = [
   {name:'ATESTADO', countField:'ATESTADOS', rateField:'% ABS ATESTADO', className:'abs-support-atestado'},
   {name:'AFASTAMENTO INSS', countField:'DIAS INSS', rateField:'% ABS INSS', className:'abs-support-inss'}
@@ -735,6 +793,7 @@ function highestIndividualAbs(calc, selectedEvents) {
   const rateFields = selectedEvents.length
     ? monthlyAbsSelection(selectedEvents).map(type => type.rateField)
     : ['% ABS'];
+  if (!rateFields.length) return {rate: null, name: '', ties: 0, leaders: [], rateFields};
   let rate = 0;
   const leaders = new Map();
   for (const row of calcPeople(calc)) {
@@ -811,7 +870,7 @@ function drawFilteredAbsBars(chartId, calc, groupKey, unsupportedMessage) {
   chart.innerHTML = groups.map(([label, group]) => {
     const rate = sumRate(group);
     const displayRate = group.some(type => type.rate === null) ? '—' : pct(rate);
-    const fill = rate ? `<div class="bar abs-support-bar" style="width:${rate / maxRate * 100}%">
+    const fill = rate ? `<div class="bar abs-support-bar" style="width:${Math.min(100, Math.max(0, rate / maxRate * 100))}%">
       ${group.filter(type => type.rate > 0).map(type => {
         const label = esc(monthlyAbsLabel(type));
         return `<span class="${type.className}" title="${label}" aria-label="${label}" role="img" style="width:${type.rate / rate * 100}%"></span>`;
@@ -842,8 +901,8 @@ function absVolumeCounts(rows) {
   }
   return new Map([...groups].map(([type, people]) => [type, people.size]));
 }
-function drawEvents(s,presenceCounts=null){const el=$('eventChart'),data=[];const totals=presenceCounts??absVolumeCounts(s);const colorFor=name=>presenceCounts&&name==='Presentes'?'#008000':trendEventColor(name);totals.forEach((count,name)=>data.push({name,count}));data.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));const total=data.reduce((n,x)=>n+x.count,0);if(!total){el.innerHTML=presenceCounts?'<div class="empty">Sem registros de presença ou férias no recorte.</div>':'<div class="empty">Sem intercorrências para os filtros selecionados.</div>';return}const ns='http://www.w3.org/2000/svg',radius=87,circ=2*Math.PI*radius,gap=2,wrap=document.createElement('div');wrap.className='donut-layout';const visual=document.createElement('div');visual.className='donut-wrap';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('class','donut-svg');svg.setAttribute('role','group');svg.setAttribute('aria-label',presenceCounts?'Distribuição de presentes e férias':'Distribuição das intercorrências');const track=document.createElementNS(ns,'circle');track.setAttribute('cx','120');track.setAttribute('cy','120');track.setAttribute('r',String(radius));track.setAttribute('class','donut-track');svg.append(track);let offset=0;const segments=[];data.forEach(item=>{const length=circ*item.count/total,segment=document.createElementNS(ns,'circle');segment.setAttribute('cx','120');segment.setAttribute('cy','120');segment.setAttribute('r',String(radius));segment.setAttribute('class','donut-segment');segment.setAttribute('stroke',colorFor(item.name));segment.setAttribute('stroke-dasharray',`${Math.max(0,length-gap)} ${circ-Math.max(0,length-gap)}`);segment.setAttribute('stroke-dashoffset',String(-offset));segment.setAttribute('tabindex','0');segment.setAttribute('role','button');segment.setAttribute('aria-label',`${item.name}: ${item.count} ${'pessoas'}, ${fmt(item.count/total*100,1)}%`);segment.dataset.name=item.name;segment.dataset.count=String(item.count);segment.dataset.percent=String(item.count/total*100);segment.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('focus',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('blur',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));segment.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDonutPin(el,item.name,item.count,item.count/total*100,total)}});svg.append(segment);segments.push(segment);offset+=length});const center=document.createElement('div');center.className='donut-center';center.innerHTML=`<strong id="eventDonutValue">${fmt(total)}</strong><span id="eventDonutLabel">Total</span>`;visual.append(svg,center);const legend=document.createElement('div');legend.className='donut-legend';data.forEach(item=>{const row=document.createElement('button');row.type='button';row.className='donut-legend-item';row.title='Clique para destacar este tipo';const dot=document.createElement('span');dot.className='donut-dot';dot.style.background=colorFor(item.name);const name=document.createElement('span');name.className='donut-legend-name';name.textContent=item.name;const value=document.createElement('span');value.className='donut-legend-value';value.textContent=`${fmt(item.count)} · ${fmt(item.count/total*100,1)}%`;row.append(dot,name,value);row.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));row.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});row.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));legend.append(row)});wrap.append(visual,legend);el.dataset.pinned='';el.innerHTML='';el.append(wrap);el.addEventListener('click',event=>{if(event.target===el||event.target===wrap){el.dataset.pinned='';segments.forEach(x=>x.classList.remove('active','dimmed'));showDonutCenter('Total',total,100)}})}function showDonutCenter(label,count,percent){const value=$('eventDonutValue'),title=$('eventDonutLabel');if(value)value.textContent=fmt(count);if(title)title.textContent=label==='Total'?'Total':`${label} · ${fmt(percent,1)}%`}function toggleDonutPin(el,name,count,percent,total){const current=el.dataset.pinned;el.dataset.pinned=current===name?'':name;el.querySelectorAll('.donut-segment').forEach(segment=>{const active=segment.dataset.name===el.dataset.pinned;segment.classList.toggle('active',active);segment.classList.toggle('dimmed',Boolean(el.dataset.pinned)&&!active)});if(el.dataset.pinned)showDonutCenter(name,count,percent);else showDonutCenter('Total',total,100)}
-function bars(id,data,valueFn,alertFn){const el=$(id);if(!data.length){el.innerHTML='<div class="empty">Sem registros para os filtros selecionados.</div>';return}const max=Math.max(1,...data.map(x=>x.rate??x.count));el.innerHTML=data.map(x=>`<div class="barrow"><span class="barlabel" title="${esc(x.name)}">${esc(x.name)}</span><div class="bar-bg"><div class="bar ${alertFn(x)?'alert':''}" style="width:${Math.max(1,(x.rate??x.count)/max*100)}%"></div></div><span class="barval">${valueFn(x)}</span></div>`).join('')}
+function drawEvents(s,presenceCounts=null){const el=$('eventChart'),data=[];el.dataset.showPercent='false';el.dataset.presence=String(presenceCounts!==null);const totals=presenceCounts??absVolumeCounts(s);const colorFor=name=>presenceCounts&&name==='Presentes'?'#008000':trendEventColor(name);totals.forEach((count,name)=>data.push({name,count}));data.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'));const total=data.reduce((n,x)=>n+x.count,0);if(!total){el.innerHTML=presenceCounts?'<div class="empty">Sem registros de presença ou férias no recorte.</div>':'<div class="empty">Sem intercorrências para os filtros selecionados.</div>';return}const ns='http://www.w3.org/2000/svg',radius=87,circ=2*Math.PI*radius,gap=2,wrap=document.createElement('div');wrap.className='donut-layout';const visual=document.createElement('div');visual.className='donut-wrap';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('class','donut-svg');svg.setAttribute('role','group');svg.setAttribute('aria-label',presenceCounts?'Distribuição de presentes e férias':'Distribuição das intercorrências');const track=document.createElementNS(ns,'circle');track.setAttribute('cx','120');track.setAttribute('cy','120');track.setAttribute('r',String(radius));track.setAttribute('class','donut-track');svg.append(track);let offset=0;const segments=[];data.forEach(item=>{const length=circ*item.count/total,segment=document.createElementNS(ns,'circle');segment.setAttribute('cx','120');segment.setAttribute('cy','120');segment.setAttribute('r',String(radius));segment.setAttribute('class','donut-segment');segment.setAttribute('stroke',colorFor(item.name));segment.setAttribute('stroke-dasharray',`${Math.max(0,length-gap)} ${circ-Math.max(0,length-gap)}`);segment.setAttribute('stroke-dashoffset',String(-offset));segment.setAttribute('tabindex','0');segment.setAttribute('role','button');segment.setAttribute('aria-label',fmt(item.count)+' pessoas · '+item.name);segment.dataset.name=item.name;segment.dataset.count=String(item.count);segment.dataset.percent=String(item.count/total*100);segment.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('focus',()=>showDonutCenter(item.name,item.count,item.count/total*100));segment.addEventListener('blur',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});segment.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));segment.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDonutPin(el,item.name,item.count,item.count/total*100,total)}});svg.append(segment);segments.push(segment);offset+=length});const center=document.createElement('div');center.className='donut-center';center.innerHTML=`<strong id="eventDonutValue">${fmt(total)}</strong><span id="eventDonutLabel">Total por categorias</span>`;visual.append(svg,center);const legend=document.createElement('div');legend.className='donut-legend';data.forEach(item=>{const row=document.createElement('button');row.type='button';row.className='donut-legend-item';row.title=fmt(item.count)+' pessoas · '+item.name;const dot=document.createElement('span');dot.className='donut-dot';dot.style.background=colorFor(item.name);const name=document.createElement('span');name.className='donut-legend-name';name.textContent=item.name;const value=document.createElement('span');value.className='donut-legend-value';value.textContent=fmt(item.count)+' Pessoas';row.append(dot,name,value);row.addEventListener('mouseenter',()=>showDonutCenter(item.name,item.count,item.count/total*100));row.addEventListener('mouseleave',()=>{if(!el.dataset.pinned)showDonutCenter('Total',total,100)});row.addEventListener('click',()=>toggleDonutPin(el,item.name,item.count,item.count/total*100,total));legend.append(row)});wrap.append(visual,legend);el.dataset.pinned='';el.innerHTML='';el.append(wrap);el.addEventListener('click',event=>{if(event.target===el||event.target===wrap){el.dataset.pinned='';segments.forEach(x=>x.classList.remove('active','dimmed'));showDonutCenter('Total',total,100)}})}function showDonutCenter(label,count,percent){const value=$('eventDonutValue'),title=$('eventDonutLabel');if(value)value.textContent=fmt(count);if(title)title.textContent=label==='Total'?'Total por categorias':$('eventChart').dataset.presence==='true'?fmt(count)+' pessoas · '+label:fmt(count)+' pessoas com “'+label+'”'}function toggleDonutPin(el,name,count,percent,total){const current=el.dataset.pinned;el.dataset.pinned=current===name?'':name;el.querySelectorAll('.donut-segment').forEach(segment=>{const active=segment.dataset.name===el.dataset.pinned;segment.classList.toggle('active',active);segment.classList.toggle('dimmed',Boolean(el.dataset.pinned)&&!active)});if(el.dataset.pinned)showDonutCenter(name,count,percent);else showDonutCenter('Total',total,100)}
+function bars(id,data,valueFn,alertFn,scaleMax=null){const el=$(id);if(!data.length){el.innerHTML='<div class="empty">Sem registros para os filtros selecionados.</div>';return}const max=scaleMax??Math.max(1,...data.map(x=>x.rate??x.count));el.innerHTML=data.map(x=>`<div class="barrow"><span class="barlabel" title="${esc(x.name)}">${esc(x.name)}</span><div class="bar-bg"><div class="bar ${alertFn(x)?'alert':''}" style="width:${Math.min(100,Math.max(0,(x.rate??x.count)/max*100))}%"></div></div><span class="barval">${valueFn(x)}</span></div>`).join('')}
 function rankRows(s,c,limit=10){const people=calcPeople(c),names=[...new Set(people.map(x=>String(x.COLABORADOR||'')).filter(Boolean))];return names.map(name=>{const personCalc=people.filter(x=>String(x.COLABORADOR)===name),count=calcOccurrenceTotal(personCalc),exposure=calcExposure(personCalc);return{name,count,rate:exposure?count/exposure:0}}).sort((a,b)=>b.rate-a.rate||b.count-a.count||a.name.localeCompare(b.name,'pt-BR')).slice(0,limit)}
 const absTrendDescription = "ATESTADO • DIAS | AFASTAMENTO INSS • DIAS";
 let attestRankName = null;
@@ -1050,29 +1109,13 @@ function animateAttestPlot(host, points, previous, bottom) {
 }
 
 function rankForFilters(rows, calc, officialRank) {
-  const types = new Set(selected('fInter').map(norm));
-  if (!types.size) return officialRank;
-
-  const rowsByName = new Map();
-  for (const row of rows) {
-    const name = String(row.COLABORADOR ?? '');
-    if (!rowsByName.has(name)) rowsByName.set(name, []);
-    rowsByName.get(name).push(row);
-  }
-
-  const exposureByName = new Map();
-  for (const row of calcPeople(calc)) {
-    const name = String(row.COLABORADOR);
-    exposureByName.set(name, (exposureByName.get(name) || 0) + (numericValue(row['DIAS DE EXPOSIÇÃO']) || 0));
-  }
-
+  if (!selected('fInter').length) return officialRank;
+  if (!monthlyAbsSelection(selected('fInter')).length) return [];
   return officialRank.map(({name}) => {
-    const personRows = rowsByName.get(name) || [];
-    const certificates = types.has('ATESTADO') ? cardAtestados(personRows) : 0;
-    const inss = types.has('AFASTAMENTO INSS') ? summarizeInssDays(leavePeople(personRows)).total : 0;
-    const count = certificates + inss;
-    const exposure = exposureByName.get(name) || 0;
-    return {name, count, rate: exposure > 0 ? count / exposure : 0};
+    const personCalc = calcPeople(calc).filter(row => String(row.COLABORADOR) === name);
+    const count = selectedAbsDays(personCalc, selected('fInter'));
+    const exposure = calcExposure(personCalc);
+    return {name, count: count ?? 0, rate: count === null || exposure <= 0 ? 0 : count / exposure};
   }).sort((a, b) => b.rate - a.rate || b.count - a.count || a.name.localeCompare(b.name, 'pt-BR'));
 }
 
@@ -1119,11 +1162,11 @@ function formatAbsGeneral(rate) {
 
 function periodInsightsHtml(findings) {
   if (!findings.length) return '<div class="empty">Sem dados para gerar insights neste recorte.</div>';
-  return findings.map(([title, detail, items = [], ordered = false]) => {
+  return findings.map(([title, detail, items = [], ordered = false, table = null]) => {
     const tag = ordered ? 'ol' : 'ul';
     return '<details class="insight insight-static"><summary><b>' + esc(title) +
       '</b><span class="insight-arrow" aria-hidden="true"></span></summary><p>' + esc(detail) +
-      '</p>' + (items.length ? '<' + tag + '>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</' + tag + '>' : '') + '</details>';
+      '</p>' + (table ? '<div class="' + esc(table.className || 'insight-table') + '">' + presenceMetricTable(table.headers, table.rows) + '</div>' : '') + (items.length ? '<' + tag + '>' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</' + tag + '>' : '') + '</details>';
   }).join('');
 }
 
@@ -1133,7 +1176,7 @@ function latestInsightPeriods(periods) {
 }
 
 function highestAbsInsight(calc, type) {
-  const title = 'Maior ABS individual · ' + (type.name === 'ATESTADO' ? 'Atestado' : 'INSS');
+  const title = 'Maior ABS acumulado · ' + (type.name === 'ATESTADO' ? 'Atestado' : 'INSS');
   const people = new Map();
   for (const row of calcPeople(calc)) {
     const name = String(row.COLABORADOR).trim();
@@ -1159,9 +1202,9 @@ function highestAbsInsight(calc, type) {
     leaders.map(person => person.name + ' · ' + fmt(person.count) + ' / ' + fmt(person.exposure) + ' dias')];
 }
 
-function absImprovementInsight(calc, selectedEvents, before, after) {
+function absIncreaseInsight(calc, selectedEvents, before, after) {
   if (!monthlyAbsSelection(selectedEvents).length) {
-    return ['Quem reduziu o ABS', 'Selecione Atestado ou INSS para comparar as taxas.'];
+    return ['Quem aumentou o ABS', 'Selecione Atestado ou INSS para comparar as taxas.'];
   }
   const rates = new Map();
   for (const row of calcPeople(calc)) {
@@ -1186,15 +1229,18 @@ function absImprovementInsight(calc, selectedEvents, before, after) {
     if (!previous?.complete || !current?.complete || previous.exposure <= 0 || current.exposure <= 0) return [];
     const from = previous.days / previous.exposure;
     const to = current.days / current.exposure;
-    return [{name, from, to, reduction: from - to}];
+    return [{name, from, to, increase: to - from}];
   });
-  const improved = compared.filter(person => person.reduction > 0 && pct(person.from) !== pct(person.to))
-    .sort((a, b) => b.reduction - a.reduction || a.name.localeCompare(b.name, 'pt-BR'));
-  const summary = improved.length ? before + ' → ' + after
-    : compared.length ? 'Nenhuma redução de taxa identificada entre ' + before + ' e ' + after + '.'
+  const increased = compared.filter(person => person.increase > 0 && pct(person.from) !== pct(person.to))
+    .sort((a, b) => b.increase - a.increase || a.name.localeCompare(b.name, 'pt-BR'));
+  const summary = increased.length ? before + ' → ' + after
+    : compared.length ? 'Nenhum aumento de taxa identificado entre ' + before + ' e ' + after + '.'
     : 'Sem colaboradores com taxa comparável nos dois meses.';
-  return ['Quem reduziu o ABS', summary,
-    improved.map(person => person.name + ' · ' + pct(person.from) + ' → ' + pct(person.to))];
+  return ['Quem aumentou o ABS', summary, [], false, increased.length ? {
+    className: 'balance-comparison',
+    headers: ['COLABORADOR', before, '', after],
+    rows: increased.map(person => [person.name, pct(person.from), '→', pct(person.to)])
+  } : null];
 }
 
 function absRecurringInsight(events, before, after) {
@@ -1240,6 +1286,44 @@ $('absInsightDialog').addEventListener('close', () => {
   absInsightOrigin = null;
 });
 
+function departureDate(value) {
+  const text = asDate(value).trim();
+  const br = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/);
+  if (!br && !iso) return null;
+  const year = Number(br ? br[3] : iso[1]);
+  const month = Number(br ? br[2] : iso[2]);
+  const day = Number(br ? br[1] : iso[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return {year, month: month - 1, day, label: String(day).padStart(2, '0') + '/' + String(month).padStart(2, '0') + '/' + year};
+}
+
+function departuresInsight() {
+  const people = new Map();
+  for (const row of base.apoio) {
+    if (!matches(row) || !row.COLABORADOR || norm(row.APOIO) === 'TOTAL') continue;
+    const name = String(row.COLABORADOR).trim();
+    if (attestRankName !== null && norm(attestRankName) !== norm(name)) continue;
+    const value = row.DESLIGADO;
+    if (!String(value ?? '').trim()) continue;
+    const date = departureDate(value);
+    const id = String(row.REGISTRO ?? '').trim() || norm(name);
+    if (!date) continue;
+    const previous = people.get(id);
+    if (!previous || periodCompare(previous.period, row['PERÍODO']) < 0) {
+      people.set(id, {name, support: String(row.APOIO ?? '').trim() || 'Não informado', period: row['PERÍODO'], date});
+    }
+  }
+  const result = [...people.values()].sort((a, b) => a.date.year - b.date.year || a.date.month - b.date.month ||
+    a.date.day - b.date.day || a.name.localeCompare(b.name, 'pt-BR'));
+  const description = 'Fonte: coluna “DESLIGADO” da aba “RESULTADO APOIO”.';
+  return ['DESLIGAMENTOS', description, [], false, {
+    headers: ['APOIO', 'COLABORADOR', 'DATA DE DESLIGAMENTO'],
+    rows: result.map(person => [person.support, person.name, person.date.label])
+  }];
+}
+
 function renderAbsPeriodInsights(events, calc) {
   const findings = [];
   const days = new Map();
@@ -1252,21 +1336,25 @@ function renderAbsPeriodInsights(events, calc) {
   if (!selected('fInter').length || selected('fInter').some(value => norm(value) === 'ATESTADO')) {
     const ranking = Object.entries(dayLabels).map(([day, label]) => ({label, count: days.get(day) || 0}))
       .sort((a, b) => b.count - a.count);
-    const items = ranking.map(({label, count}) => label + ' · ' + fmt(count) + (count === 1 ? ' atestado' : ' atestados'));
     const detail = days.size ? 'Ranking dos registros válidos de segunda a sexta-feira no recorte.' : 'Nenhum atestado válido no recorte.';
-    findings.push(['Dia da semana com mais atestados', detail, items, true]);
+    findings.push(['Dia da semana com mais atestados', detail, [], false, {
+      className: 'weekday-insight-table',
+      headers: ['DIA DA SEMANA', 'ATESTADOS'],
+      rows: ranking.map(({label, count}) => [label, fmt(count)])
+    }]);
   }
   if (calcPeople(calc).length) {
     for (const type of monthlyAbsSelection(selected('fInter'))) findings.push(highestAbsInsight(calc, type));
   }
   const periods = latestInsightPeriods([...calc.map(row => row['PERÍODO']), ...events.map(row => row['PERÍODO'])]);
   if (periods.length === 2) {
-    findings.push(absImprovementInsight(calc, selected('fInter'), ...periods));
+    findings.push(absIncreaseInsight(calc, selected('fInter'), ...periods));
     findings.push(absRecurringInsight(events, ...periods));
   } else if (periods.length) {
-    findings.push(['Comparação entre meses', 'Selecione pelo menos dois meses para ver quem reduziu o ABS e quem voltou a aparecer pelo mesmo motivo.']);
+    findings.push(['Comparação entre meses', 'Selecione pelo menos dois meses para ver quem aumentou o ABS e quem voltou a aparecer pelo mesmo motivo.']);
   }
-  renderAbsInsightCards(calc.length || events.length ? findings : []);
+  findings.push(departuresInsight());
+  renderAbsInsightCards(findings);
 }
 
 function presenceBalanceInsight(periods) {
@@ -1283,7 +1371,11 @@ function presenceBalanceInsight(periods) {
     improved.length ? before.period + ' → ' + after.period
       : compared.length ? 'Nenhuma redução registrada entre ' + before.period + ' e ' + after.period + '.'
       : 'Sem colaboradores com saldo informado nos dois meses.',
-    improved.map(row => row.name + ' · ' + balance(previous.get(row.id)) + ' → ' + balance(row.bank) + (row.bank >= 0 ? ' · saldo negativo zerado' : ''))
+    [], false, improved.length ? {
+      className: 'balance-comparison',
+      headers: ['COLABORADOR', before.period, '', after.period],
+      rows: improved.map(row => [row.name, balance(previous.get(row.id)), '→', balance(row.bank)])
+    } : null
   ];
 }
 
@@ -1291,9 +1383,13 @@ function renderPresencePeriodInsights(overall, rank, calc, periods) {
   const findings = [];
   const top = rank[0];
   if (top) {
-    const leaders = rank.slice(0, 1 + presenceTieCount(rank));
-    findings.push(['Maior presença', presenceHours(top.minutes) + ' trabalhadas no recorte.',
-      leaders.map(person => person.name + ' · ' + fmt(person.days) + (person.days === 1 ? ' dia trabalhado' : ' dias trabalhados'))]);
+    const leaders = rank.slice(0, Math.max(4, 1 + presenceTieCount(rank)));
+    findings.push(['Maior presença', 'Maiores totais de horas trabalhadas no recorte, com menor ausência no desempate.',
+      [], false, {
+        className: 'presence-leaders-table',
+        headers: ['COLABORADOR', 'HORAS TRABALHADAS', 'DIAS TRABALHADOS'],
+        rows: leaders.map(person => [person.name, presenceHours(person.minutes), fmt(person.days)])
+      }]);
   }
   if (periods.length) findings.push(presenceBalanceInsight(periods));
   const teams = presenceExposureBySupport(calc).filter(team => team.rate !== null);
@@ -1311,6 +1407,12 @@ function renderPresencePeriodInsights(overall, rank, calc, periods) {
   $('insights').innerHTML = periodInsightsHtml(findings);
 }
 
+function updateAnalysisScope(name) {
+  const notice = $('analysisScope');
+  notice.hidden = !name;
+  notice.textContent = name ? 'Gráficos e relatório: ' + name + '. Cards superiores: recorte dos filtros. Clique novamente no ranking para limpar esta seleção.' : '';
+}
+
 function renderAbsChartsAndReport(rows, calc) {
   const matchesRank = row => String(row.COLABORADOR) === attestRankName;
   const detail = attestRankName === null ? rows : rows.filter(matchesRank);
@@ -1322,6 +1424,7 @@ function renderAbsChartsAndReport(rows, calc) {
   drawAttestLine(calc);
   drawAbsAbsenceChart();
   renderAbsPeriodInsights(events, calcDetail);
+  updateAnalysisScope(attestRankName);
   $('rowCount').textContent = fmt(detail.length) + ' registros';
   renderTable(detail);
 }
@@ -1333,10 +1436,35 @@ function reportEventClass(value) {
   if (!type) return '';
   return type[1] === 'vacation' ? 'vacation' : 'absence-' + type[1];
 }
-function renderTable(s){$('thead').innerHTML=COLS.map(x=>`<th>${esc(x)}</th>`).join('');$('tbody').innerHTML=s.length?s.map(row=>`<tr>${COLS.map(k=>k==='INTERCORRÊNCIA'?`<td><span class="pill ${reportEventClass(row[k])}">${esc(row[k])}</span></td>`:`<td>${esc(row[k])}</td>`).join('')}</tr>`).join(''):`<tr><td class="empty" colspan="${COLS.length}">Sem registros para os filtros selecionados.</td></tr>`}
+let reportFitRows = [];
+function fitReportColumns(rows = reportFitRows) {
+  reportFitRows = rows;
+  const wrap = $('tablewrap');
+  const table = wrap.querySelector('table');
+  const width = wrap.clientWidth;
+  if (!width) return;
+  const style = getComputedStyle(table);
+  const context = document.createElement('canvas').getContext('2d');
+  context.font = '700 10px ' + style.fontFamily;
+  const measures = COLS.map(column => {
+    const texts = [column, ...rows.map(row => String(row[column] ?? ''))];
+    return Math.max(1, ...texts.map(text => context.measureText(text).width)) * 1.12;
+  });
+  const spacing = 8;
+  const textWidth = measures.reduce((total, value) => total + value, 0);
+  const scale = Math.min(1, Math.max(0.01, (width - spacing * COLS.length - 2) / textWidth));
+  table.style.fontSize = (10 * scale) + 'px';
+  let columns = table.querySelector('colgroup');
+  if (!columns) { columns = document.createElement('colgroup'); table.prepend(columns); }
+  columns.innerHTML = measures.map(value => '<col style="width:' + ((value * scale + spacing) / width * 100) + '%">').join('');
+}
+window.addEventListener('resize', () => fitReportColumns());
+document.fonts?.ready.then(() => fitReportColumns());
+
+function renderTable(s){$('thead').innerHTML=COLS.map(x=>`<th title="${esc(x)}">${esc(x)}</th>`).join('');$('tbody').innerHTML=s.length?s.map(row=>`<tr>${COLS.map(k=>k==='INTERCORRÊNCIA'?`<td title="${esc(row[k])}"><span class="pill ${reportEventClass(row[k])}">${esc(row[k])}</span></td>`:`<td title="${esc(row[k])}">${esc(row[k])}</td>`).join('')}</tr>`).join(''):`<tr><td class="empty" colspan="${COLS.length}">Sem registros para os filtros selecionados.</td></tr>`;fitReportColumns(s)}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function executiveReport(){const rows=filteredSupport().filter(hasEvent),calc=filteredCalc(),f={period:selected('fPeriod'),apoio:selected('fApoio'),colab:selected('fColab')},k=calcBase(rows,calc),maxAbs=highestIndividualAbs(calc,selected('fInter')),leaves=cardAfastamentos(rows),rank=rankRows(rows,calc),teams=groupRate(rows,calc,'APOIO').sort((a,b)=>b.rate-a.rate),periods=groupRate(rows,calc,'PERÍODO').sort((a,b)=>periodCompare(a.name,b.name)),events=eventCounts(rows),eventTotal=[...events.values()].reduce((a,b)=>a+b,0),weekdays=new Map();rows.forEach(r=>{const d=String(r['DIA SEMANA']||'Não informado');weekdays.set(d,(weekdays.get(d)||0)+1)});const eventRows=[...events].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count),topEvent=eventRows[0],topDay=[...weekdays].sort((a,b)=>b[1]-a[1])[0],filterLabel=id=>selected(id).length?selected(id).join(', '):'Todos',table=(headers,body)=>`<table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${headers.length}" class="empty">Sem dados neste recorte</td></tr>`}</tbody></table>`,barRows=(data,mode)=>{const metric=x=>mode==='rate'?Number(x.rate)||0:Number(x.count)||0,max=Math.max(1,...data.map(metric));return data.map(x=>`<div class="exbarrow"><span>${esc(x.name)}</span><div class="exbarbg"><i class="${mode==='event'?'event-'+eventColorKey(x.name):mode==='rate'&&x.rate>20?'orange':''}" style="width:${Math.max(1,metric(x)/max*100)}%"></i></div><b>${mode==='rate'?fmt(x.rate,2)+'%':fmt(x.count)}</b></div>`).join('')||'<p class="empty">Sem dados para exibir.</p>'};k.atestados=cardAtestados(rows);const kpis=[['COLABORADORES',fmt(k.colabCount)],['ATESTADOS',fmt(k.atestados)],['AFASTAMENTOS',fmt(leaves)],['DIAS ÚTEIS',fmt(k.diasUteisCard)],['MAIOR ABS',pct(maxAbs.rate)],['ABS GERAL',formatAbsGeneral(k.abs)]];const firstPeriod=periods[0]?.name,firstRate=periods[0]?.rate,lastPeriod=periods.at(-1)?.name,lastRate=periods.at(-1)?.rate,deltaRate=(lastRate||0)-(firstRate||0),trendText=periods.length>1?`Entre ${esc(firstPeriod)} e ${esc(lastPeriod)}, a taxa ABS ${deltaRate>0?'aumentou':deltaRate<0?'reduziu':'permaneceu estável'} ${fmt(Math.abs(deltaRate),2)} p.p. (${fmt(firstRate,2)}% para ${fmt(lastRate,2)}%).`:'A seleção contém apenas um período, sem comparação mensal.',top3Count=eventRows.slice(0,3).reduce((total,item)=>total+item.count,0),top3Share=eventTotal?top3Count/eventTotal*100:0,highestVolumeTeam=teams.slice().sort((a,b)=>b.count-a.count)[0];const findings=[topEvent?`A intercorrência mais frequente é ${topEvent.name}, com ${fmt(topEvent.count)} registro(s), equivalente a ${fmt(topEvent.count/(eventTotal||1)*100,1)}% do total.`:'Não há intercorrências no período.',teams[0]?`O apoio com maior taxa é ${teams[0].name}, com ${fmt(teams[0].rate,2)}% em ${fmt(teams[0].count)} registro(s).`:'Não há apoio com dados para comparar.',rank[0]?`A maior taxa individual é de ${rank[0].name}: ${pct(rank[0].rate)} em ${fmt(rank[0].count)} intercorrência(s).`:'Não há colaborador com dados para ranquear.',topDay?`${topDay[0]} é o dia da semana com mais registros (${fmt(topDay[1])}).`:null,k.atestados?`Atestados representam ${fmt(k.atestados/(eventTotal||1)*100,1)}% das intercorrências do recorte (${fmt(k.atestados)} registros).`:null,eventRows.length>1?`Os três tipos mais frequentes concentram ${fmt(top3Share,1)}% dos registros (${fmt(top3Count)} de ${fmt(eventTotal)}).`:null,highestVolumeTeam?`${highestVolumeTeam.name} concentra o maior volume: ${fmt(highestVolumeTeam.count)} registros (${fmt(highestVolumeTeam.count/(calcOccurrenceTotal(calc)||1)*100,1)}% do total).`:null].filter(Boolean);const report=document.createElement('section');report.className='executive-report';report.innerHTML=`<style>.executive-report{width:1000px;max-width:1000px;margin:0;background:#fff;color:#17231d;font:12px/1.4 Arial,sans-serif}.executive-report *{box-sizing:border-box}.expage{width:100%;padding:22px 36px;background:#fff}.exhead{border-bottom:2px solid #102B80;padding-bottom:10px;margin-bottom:11px}.exbrand{font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#06402B}.executive-report h1{margin:4px 0 0;font-size:22px;line-height:1.2;font-weight:600}.exsub{margin:3px 0 0;color:#69736c;font-size:10px}.exfilters{padding:8px 10px;margin-bottom:10px;background:#f5f6f3;border-radius:5px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.exfilters>div{padding:3px 4px}.exfilters b{display:block;color:#102B80;font-size:7px;text-transform:uppercase;letter-spacing:.08em}.exfilters span{display:block;overflow-wrap:anywhere;font-size:9px}.exkpis{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:9px}.exkpi{padding:8px;border:1px solid #e5e8e3;border-radius:5px;border-top:2px solid #FF4E05}.exkpi:nth-child(even){border-top-color:#102B80}.exkpi label{display:block;color:#68736c;font-size:7px;font-weight:700;letter-spacing:.06em}.exkpi strong{display:block;margin-top:5px;font-size:16px;color:#102B80}.exsection{margin:7px 0 8px;break-inside:auto;page-break-inside:auto}.exsection h2{font-size:11px;margin:0 0 6px;color:#102B80;break-after:avoid;page-break-after:avoid}.exkpi,.exfilters,.exsummary,.exbarrow,.excols>div,.exfindings li,.exmethod,.exfooter,.executive-report tr{break-inside:avoid;page-break-inside:avoid}.executive-report thead{display:table-header-group}.exsection h2+table{break-before:avoid;page-break-before:avoid}.exsummary{padding:8px 10px;border-left:3px solid #06402B;background:#f5f7f5;border-radius:0 5px 5px 0;font-size:10px}.excols{display:grid;grid-template-columns:1fr 1fr;gap:13px}.exfindings{margin:0;padding-left:16px}.exfindings li{margin:0 0 4px;font-size:9px}.exbarrow{display:grid;grid-template-columns:120px 1fr 48px;align-items:center;gap:7px;margin:6px 0;font-size:8px}.exbarrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exbarrow b{text-align:right}.exbarbg{height:8px;border-radius:99px;background:#eceeea;overflow:hidden}.exbarbg i{display:block;height:100%;border-radius:99px;background:#102B80}.exbarbg i.orange{background:#FF4E05}.executive-report table{width:100%;max-width:100%;table-layout:fixed;white-space:normal;overflow-wrap:anywhere;border-collapse:collapse;font-size:8px}.executive-report th,.executive-report td{overflow-wrap:anywhere}.executive-report th{background:#102B80;color:#fff;text-align:center;padding:6px}.executive-report td{padding:5px 6px;border-bottom:1px solid #e8e9e5}.executive-report .empty{text-align:center;color:#6f7871;padding:10px}.exmethod{margin:8px 0 0;padding-top:7px;border-top:1px solid #e5e7e3;color:#6f7871;font-size:7px}.exfooter{margin-top:12px;padding-top:8px;border-top:1px solid #e5e7e3;color:#6f7871;font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:clip}.exfooter strong{font-weight:600;color:#47524a}</style><div class="expage"><header class="exhead"><div><div class="exbrand">Dashboard Corporativo</div><h1>Relatório Executivo | ABS</h1><p class="exsub">Indicadores consolidados do período selecionado</p></div></header><section class="exfilters">${[['Período','fPeriod'],['Apoio','fApoio'],['Colaborador','fColab'],['Intercorrência','fInter']].map(([label,id])=>`<div><b>${label}</b><span>${esc(filterLabel(id))}</span></div>`).join('')}</section><section class="exkpis">${kpis.map(([label,value])=>`<div class="exkpi"><label>${label}</label><strong>${value}</strong></div>`).join('')}</section><section class="exsection"><h2>Resumo executivo</h2><div class="exsummary">No período selecionado, foram encontrados <b>${fmt(rows.length)} registros de intercorrência</b>. ${k.abs===null?'A taxa de ABS Geral está indisponível para o tipo selecionado na CALCULADORA.':`A taxa de ABS Geral é <b>${formatAbsGeneral(k.abs)}</b>, considerando ${fmt(k.exposureTotal)} dias de exposição da CALCULADORA no recorte.`}</div></section><section class="exsection excols"><div><h2>Principais leituras</h2><ul class="exfindings">${findings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="exsub">${trendText}</p></div><div><h2>Distribuição das intercorrências</h2>${barRows(eventRows,'event')}</div></section><section class="exsection excols"><div><h2>Taxa ABS por apoio</h2>${barRows(teams,'rate')}</div><div><h2>Evolução da taxa por período</h2>${barRows(periods.slice().sort((a,b)=>periodCompare(a.name,b.name)),'rate')}</div></section><section class="exsection ranking-table"><h2>Ranking individual</h2>${table(['Posição','Colaborador','Taxa ABS','Intercorrências'],rank.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${pct(x.rate)}</td><td>${fmt(x.count)}</td></tr>`).join(''))}</section><section class="exsection"><h2>Intercorrências por tipo</h2>${table(['Intercorrência','Registros','Participação'],eventRows.map(x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.count)}</td><td>${fmt(x.count/(eventTotal||1)*100,1)}%</td></tr>`).join(''))}</section><p class="exmethod">Metodologia do ABS Geral: intercorrências ÷ dias de exposição × 100. Com o filtro Intercorrência ativo, são somadas as colunas ATESTADOS e/ou DIAS INSS da CALCULADORA conforme a seleção. Com todos os filtros limpos, o card usa os totais de INTERCORRÊNCIA e DIAS DE EXPOSIÇÃO da linha TOTAL quando disponíveis. Maior ABS usa a maior taxa individual por colaborador e período nas colunas de percentual da CALCULADORA. Afastamentos conta AFASTAMENTO INSS e LICENÇA MATERNIDADE. Apoios, períodos e colaboradores: intercorrências ÷ dias de exposição × 100. Atestados contam registros em dias úteis com FERIADO = NÃO; afastamentos contam cada colaborador uma única vez no conjunto dos períodos filtrados.</p><footer class="exfooter"><strong>Emitido em:</strong> ${new Date().toLocaleString('pt-BR')} &nbsp;|&nbsp; <strong>Arquivo fonte:</strong> ${esc(filename)} &nbsp;|&nbsp; <strong>Desenvolvido por Marcos Vasconcelos - Analista Dados PL - Varejo</strong></footer>`;return report}
-async function load(file){if(!window.XLSX)throw Error('A biblioteca SheetJS não carregou. Verifique a conexão e tente novamente.');const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const required=['RESULTADO APOIO','CALCULADORA'];const missing=required.filter(n=>!wb.Sheets[n]);if(missing.length)throw Error(`A base precisa conter as abas: ${required.join(', ')}. Não encontrei: ${missing.join(', ')}.`);base.apoio=readSupport(wb.Sheets['RESULTADO APOIO']);base.calc=records(wb.Sheets['CALCULADORA'],['APOIO','PERÍODO','COLABORADOR','COLABORADORES','INTERCORRÊNCIA','DIAS ÚTEIS PERÍODO','DIAS DE EXPOSIÇÃO','% ABS','ATESTADOS','DIAS INSS','% ABS ATESTADO','% ABS INSS'],['APOIO','PERÍODO','COLABORADOR','INTERCORRÊNCIA','DIAS DE EXPOSIÇÃO'],'CALCULADORA');filename=file.name;attestRankName=null;presenceRankId=null;initFilters();$('credit').innerHTML=`Fonte: ${esc(filename)}<br>Desenvolvido por Marcos Vasconcelos - Analista Dados PL - Varejo`;render()}
+async function load(file){if(!window.XLSX)throw Error('A biblioteca SheetJS não carregou. Verifique a conexão e tente novamente.');const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const required=['RESULTADO APOIO','CALCULADORA'];const missing=required.filter(n=>!wb.Sheets[n]);if(missing.length)throw Error(`A base precisa conter as abas: ${required.join(', ')}. Não encontrei: ${missing.join(', ')}.`);const departures=wb.Sheets['DESLIGAMENTOS']?records(wb.Sheets['DESLIGAMENTOS'],['APOIO','COLABORADOR','REGISTRO','DATA DE DESLIGAMENTO'],['COLABORADOR','DATA DE DESLIGAMENTO'],'DESLIGAMENTOS'):null;base.apoio=readSupport(wb.Sheets['RESULTADO APOIO']);base.calc=records(wb.Sheets['CALCULADORA'],['APOIO','PERÍODO','COLABORADOR','COLABORADORES','INTERCORRÊNCIA','DIAS ÚTEIS PERÍODO','DIAS DE EXPOSIÇÃO','% ABS','ATESTADOS','DIAS INSS','% ABS ATESTADO','% ABS INSS'],['APOIO','PERÍODO','COLABORADOR','INTERCORRÊNCIA','DIAS DE EXPOSIÇÃO'],'CALCULADORA');base.desligamentos=departures;filename=file.name;attestRankName=null;presenceRankId=null;initFilters();$('credit').innerHTML=`Fonte: ${esc(filename)}<br>Desenvolvido por Marcos Vasconcelos - Analista Dados PL - Varejo`;render()}
 const previewStyle=document.createElement('style');previewStyle.textContent=`
 .pdf-preview-overlay[hidden]{display:none}.pdf-preview-overlay{position:fixed;inset:0;z-index:5000;background:#000b;display:grid;place-items:center;padding:14px;color:#17231d;font:13px var(--dashboard-font)}.pdf-preview-dialog{background:#fff;border-radius:12px;width:min(1180px,100%);height:min(94vh,950px);display:flex;flex-direction:column;box-shadow:0 20px 60px #0007;overflow:hidden}.pdf-preview-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ddd}.pdf-preview-head h2{font-size:17px;margin:0}.pdf-preview-close{border:0;background:transparent;font-size:25px;cursor:pointer}.pdf-preview-options{display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f5f5f2}.pdf-preview-options label{display:grid;gap:4px;font-size:10px;font-weight:700;flex:1 1 125px}.pdf-preview-options select{width:100%;height:34px;border:1px solid #c8ceca;border-radius:6px;padding:5px;background:#fff;color:#17231d}.pdf-preview-content{flex:1;min-height:0;background:#727b76}.pdf-preview-frame{width:100%;height:100%;border:0}.pdf-preview-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px}.pdf-preview-status{font-size:11px;color:#536057}.pdf-preview-download{border:0;border-radius:7px;background:#000;color:#fff;padding:11px 22px;font-weight:700;cursor:pointer}.pdf-preview-download:disabled{opacity:.45;cursor:wait}@media(max-width:700px){.pdf-preview-overlay{padding:0}.pdf-preview-dialog{width:100%;height:100%;border-radius:0}.pdf-preview-options{gap:6px;padding:8px}.pdf-preview-options label{flex:1 1 40%}.pdf-preview-head,.pdf-preview-footer{padding:9px 12px}}
 `;document.head.appendChild(previewStyle);
@@ -1663,10 +1791,10 @@ function presenceTieCount(rank) {
 
 
 const presenceSections = {
-  supportChart: ['PRESENÇA | APOIO', 'Dias de exposição após desconto de atestados e INSS, por apoio.'],
-  periodChart: ['EVOLUÇÃO | PERÍODO', 'Dias de exposição após desconto de atestados e INSS, por mês.'],
-  eventChart: ['PRESENÇA | VOLUME', 'Colaboradores únicos por categoria. Quem trabalhou e tirou férias pode aparecer nas duas.'],
-  ranking: ['RANKING | PRESENÇA', 'Horas e dias trabalhados por colaborador no recorte. Selecione um nome para filtrar os gráficos. Selecione novamente para voltar ao recorte geral.']
+  supportChart: ['PRESENÇA | APOIO', 'Taxa por dias de exposição após desconto de atestados e INSS. Escala de 0 a 100%.'],
+  periodChart: ['EVOLUÇÃO | PERÍODO', 'Taxa mensal por dias de exposição após desconto de atestados e INSS. Escala de 0 a 100%.'],
+  eventChart: ['PRESENÇA | VOLUME', 'Volume de pessoas únicas por categoria. Quem trabalhou e tirou férias pode aparecer nas duas; o centro soma as categorias.'],
+  ranking: ['RANKING | PRESENÇA', 'Horas acumuladas e soma dos dias trabalhados por pessoa. O total depende dos meses disponíveis. Selecione um nome para filtrar gráficos e relatório.']
 };
 const absSectionText = new Map();
 let displayedPresenceRank = [];
@@ -1681,7 +1809,7 @@ function setDashboardView(active) {
   $('absGeneralDetailsOpen').setAttribute('aria-label', active ? 'Ver detalhes de PRESENÇA GERAL' : 'Ver detalhes de ABS GERAL');
   for (const control of document.querySelectorAll('.presence-only')) control.hidden = !active;
 
-  $('kpiMax').closest('.card').querySelector('label').textContent = active ? 'MAIOR PRESENÇA' : 'MAIOR ABS';
+  $('kpiMax').closest('.card').querySelector('label').textContent = active ? 'MAIOR PRESENÇA' : 'MAIOR ABS MENSAL';
   $('kpiAbs').closest('.card').querySelector('label').textContent = active ? 'PRESENÇA GERAL' : 'ABS GERAL';
   $('kpiColab').closest('.card').querySelector('.hint').textContent = active ? 'COLABORADORES ÚNICOS DO RECORTE' : 'COLAB. ÚNICOS - ABA CALCULADORA';
   $('attestLineTitle').textContent = active ? 'PRESENÇA | PERÍODO' : 'INTERCORRÊNCIA | PERÍODO';
@@ -1707,44 +1835,60 @@ function setDashboardView(active) {
 }
 
 const presenceLineTypes = [
-  ['Trabalharam sem intercorrência', 'present'],
-  ['Trabalharam e tiveram atestado', 'certificate'],
-  ['Trabalharam e tiveram afastamento pelo INSS', 'inss'],
-  ['Trabalharam e também tiveram férias', 'vacation'],
+  ['Trabalharam sem intercorrência', 'present', '#008000'],
+  ['Trabalharam e tiveram atestado e/ou INSS', 'absence', '#FF4E05'],
+  ['Trabalharam e tiveram Atestado, INSS e Férias', 'combined', '#8B5CF6'],
+  ['Trabalharam e tiveram férias', 'vacation', '#E3B505'],
   ['Total presenças', 'total']
 ];
 let presenceLineData = [];
 
 function presenceMonthlySeries(records, calc) {
-  const official = new Map();
-  for (const row of calc) {
-    const key = JSON.stringify([norm(row.COLABORADOR), String(row['PERÍODO'] ?? '').trim()]);
-    if (!official.has(key)) official.set(key, {});
-    const days = official.get(key);
-    const certificates = numericValue(row.ATESTADOS);
-    const inss = numericValue(row['DIAS INSS']);
-    if (certificates !== null) days.certificate = Boolean(days.certificate || certificates > 0);
-    if (inss !== null) days.inss = Boolean(days.inss || inss > 0);
+  const supportRecords = new Map();
+  const personMonthKey = (name, period) => JSON.stringify([norm(name), norm(period)]);
+  for (const row of records) {
+    const key = personMonthKey(row.name, row.period);
+    if (!supportRecords.has(key)) supportRecords.set(key, []);
+    supportRecords.get(key).push(row);
   }
   const months = new Map();
-  for (const row of records) {
-    if (!months.has(row.period)) months.set(row.period, {counts: Array(presenceLineTypes.length).fill(0), unrecorded: []});
-    const {counts, unrecorded} = months.get(row.period);
-    if (!presenceHasWork(row)) {
-      unrecorded.push(row);
+  const counted = new Set();
+  for (const row of calcPeople(calc)) {
+    const name = String(row.COLABORADOR ?? '').trim();
+    const period = String(row['PERÍODO'] ?? '').trim();
+    if (!name || !period) continue;
+    const key = personMonthKey(name, period);
+    if (counted.has(key)) continue;
+    counted.add(key);
+    if (!months.has(period)) months.set(period, {categories: new Map(), total: 0, unrecorded: []});
+    const month = months.get(period);
+    const {unrecorded} = month;
+    const entries = supportRecords.get(key) || [];
+    if (!entries.some(presenceHasWork)) {
+      unrecorded.push({
+        name, period,
+        presenceReasons: entries.length
+          ? new Set(entries.flatMap(entry => [...entry.presenceReasons]))
+          : new Set(['Sem registro correspondente na RESULTADO APOIO']),
+        inss: entries.some(entry => entry.inss),
+        vacation: entries.some(entry => entry.vacation),
+        license: entries.some(entry => entry.license)
+      });
       continue;
     }
-    counts[counts.length - 1]++;
-    const days = official.get(JSON.stringify([norm(row.name), row.period]));
-    const certificate = days?.certificate ?? row.presenceCertificateDay;
-    const inss = days?.inss ?? row.presenceInssDay;
-    if (certificate) counts[1]++;
-    if (inss) counts[2]++;
-    if (row.vacation) counts[3]++;
-    if (!row.presenceEvent && !certificate && !inss) counts[0]++;
+    const certificate = entries.some(entry => entry.presenceCertificateDay);
+    const inss = entries.some(entry => entry.inss);
+    const vacation = entries.some(entry => entry.vacation);
+    const absence = certificate || inss;
+    // A person occupies exactly one of the four categories in each month.
+    const category = absence && vacation ? 3 : absence ? 1 : vacation ? 2 : 0;
+    month.total++;
+    month.categories.set(category, (month.categories.get(category) || 0) + 1);
   }
   return [...months].sort(([a], [b]) => periodCompare(a, b))
-    .map(([period, {counts, unrecorded}]) => [period, counts, unrecorded]);
+    .map(([period, month]) => [period,
+      [0, 1, 3, 2].map(category => month.categories.get(category) || 0).concat(month.total),
+      month.unrecorded]);
 }
 
 function presenceUnrecordedHtml(months, expanded) {
@@ -1770,7 +1914,10 @@ function presenceUnrecordedHtml(months, expanded) {
 
 function drawPresenceLine(records, calc, person) {
   presenceLineData = presenceMonthlySeries(records, calc);
-  $('attestLineDescription').textContent = 'Colaboradores com trabalho registrado, por tipo';
+  $('attestLineDescription').textContent = 'Uma categoria por pessoa em cada mês. A soma das linhas corresponde ao Total presenças.';
+  document.querySelector('.presence-line-legend').innerHTML = presenceLineTypes.slice(0, -1).map(([label, , color], index) =>
+    '<span class="attest-line-legend-item">' + esc(['Sem intercorrência', 'ATESTADO e/ou INSS', 'Atestado, INSS e Férias', 'férias'][index]) +
+    ' <span class="attest-line-legend-dot" style="background:' + color + '" aria-hidden="true"></span></span>').join('');
   $('attestLineScope').textContent = person?.name ?? 'Total do recorte';
   renderPresenceLinePlot(true);
 }
@@ -1788,14 +1935,16 @@ function renderPresenceLinePlot(animate = false) {
   const step = Math.max(1, Math.ceil(maximum / 4));
   const max = Math.max(step, Math.ceil(maximum / step) * step);
   const left = 12;
-  const dataLeft = 126;
+  const measure = document.createElement('canvas').getContext('2d');
+  measure.font = '700 11px ' + getComputedStyle(host).fontFamily;
+  const dataLeft = Math.ceil(Math.max(...tracks.map(([label]) => measure.measureText(label).width))) + 36;
   const minHeadingWidth = 285;
   const width = Math.max(host.clientWidth, dataLeft + left + presenceLineData.length * 96, minHeadingWidth);
   const groupWidth = (width - dataLeft - left) / presenceLineData.length;
   const xFor = index => dataLeft + (index + 0.5) * groupWidth;
-  const trackHeight = 104;
-  const baseline = 89;
-  const plotHeight = 52;
+  const trackHeight = 88;
+  const baseline = 72;
+  const plotHeight = 40;
   const monthY = trackHeight * tracks.length + 8;
   const bandY = monthY + 12;
   const bandHeight = 36;
@@ -1809,18 +1958,23 @@ function renderPresenceLinePlot(animate = false) {
     const label = parts ? monthNames[parts.month] + '/' + String(parts.year).slice(-2) : period.slice(0, 11);
     return '<text class="attest-axis" x="' + xFor(index) + '" y="' + monthY + '" text-anchor="middle">' + esc(label) + '</text>';
   }).join('');
-  const series = tracks.map(([label, key], group) => {
+  const series = tracks.map(([label, key, color], group) => {
     const points = presenceLineData.map(([period, counts], index) => ({
       period, count: counts[group], x: xFor(index), y: yFor(counts[group])
     }));
-    const curve = points.length > 1 ? '<path class="attest-series" d="' + attestCurvePath(points) + '"/>' : '';
+    const point = points[0];
+    const halfSegment = Math.min(42, groupWidth / 3);
+    const curve = points.length > 1 ? '<path class="attest-series" d="' + attestCurvePath(points) + '"/>' :
+      '<path class="attest-series" d="M ' + (point.x - halfSegment) + ' ' + point.y + ' L ' +
+      (point.x + halfSegment) + ' ' + point.y + '" style="stroke-linecap:round"/>';
     const marks = points.map(({period, count, x, y}) =>
       '<g><title>' + esc(period + ' · ' + label + ': ' + personCount(count)) + '</title>' +
       '<circle class="attest-dot" cx="' + x + '" cy="' + y + '" r="4.5"/>' +
       '<text class="attest-count" x="' + x + '" y="' + (y - 10) + '" text-anchor="middle">' + fmt(count) + '</text></g>'
     ).join('');
-    const heading = '<text class="presence-track-label" x="' + left + '" y="15">' + esc(label) + '</text>';
-    return '<g class="presence-trace trace-' + key + '" transform="translate(0 ' + (group * trackHeight) + ')">' +
+    const heading = '<text class="presence-track-label" x="' + left + '" y="' +
+      points[0].y + '" dominant-baseline="middle">' + esc(label) + '</text>';
+    return '<g class="presence-trace trace-' + key + '" style="--presence-trace:' + color + '" transform="translate(0 ' + (group * trackHeight) + ')">' +
       heading + curve + marks + '</g>';
   }).join('');
   const totals = presenceLineData.map(([period, counts], index) => {
@@ -1917,10 +2071,15 @@ function absAbsenceTrend(periods, types) {
     '<details><summary>Ver distribuição das ausências</summary>' + table + '</details>';
 }
 
-function renderPresenceWork(periods) {
+function renderPresenceWork(periods, calc) {
   const metric = $('presenceWorkMetric').value;
-  bars('presenceWorkTrend', periods.filter(period => period[metric] !== null).map(period => ({name: period.period, rate: period[metric]})),
-    item => metric === 'days' ? fmt(item.rate) + ' dias' : presenceHours(item.rate), () => false);
+  const data = metric === 'days'
+    ? presenceExposureByPeriod(calc).map(group => ({
+        name: group.name, rate: group.rate === null ? 0 : group.remaining, source: group
+      }))
+    : periods.filter(period => period[metric] !== null).map(period => ({name: period.period, rate: period[metric]}));
+  bars('presenceWorkTrend', data,
+    item => metric === 'days' ? presenceExposureDays(item.source) : presenceHours(item.rate), () => false);
 }
 
 function presenceBankTrack(negative, positive, maximum) {
@@ -1929,8 +2088,39 @@ function presenceBankTrack(negative, positive, maximum) {
     (positive / maximum * 100) + '%"></i></span></span>';
 }
 
+function presenceBankTotals(rows) {
+  const known = rows.filter(row => row.bank !== null);
+  return {
+    credit: known.reduce((sum, row) => sum + Math.max(0, row.bank), 0),
+    debit: known.reduce((sum, row) => sum + Math.max(0, -row.bank), 0),
+    missing: rows.length - known.length
+  };
+}
+
+function presenceBankChange(currentRows, previousRows, previousPeriod) {
+  if (!previousPeriod) return 'Selecione pelo menos dois períodos para comparar.';
+  if (!previousRows.length) return 'Sem registro no período anterior selecionado (' + previousPeriod + ').';
+  const current = presenceBankTotals(currentRows);
+  const previous = presenceBankTotals(previousRows);
+  if (current.missing || previous.missing) return 'Comparação indisponível: falta saldo informado em um dos períodos.';
+  const signed = delta => (delta > 0 ? '+' : delta < 0 ? '−' : '') + presenceHours(Math.abs(delta));
+  const change = (current.credit - current.debit) - (previous.credit - previous.debit);
+  const net = change > 0 ? 'Aumento de ' + signed(change) :
+    change < 0 ? 'Redução de ' + signed(change) : 'Sem alteração';
+  const changes = [
+    ['Negativas', current.debit - previous.debit],
+    ['Positivas', current.credit - previous.credit]
+  ].filter(([, delta]) => delta !== 0)
+    .map(([label, delta]) => label + ' = ' + signed(delta));
+  const variation = changes.length ? 'VARIAÇÃO HORAS: ' + changes.join(' | ') : 'Sem variação de horas';
+  return 'SALDO: ' + net + '\n' + variation +
+    ' ● Em relação a ' + previousPeriod;
+
+}
+
 function presenceBankHtml(periods, expanded = new Set()) {
   const latest = periods[periods.length - 1];
+  const previous = periods[periods.length - 2];
   const groups = new Map();
   for (const row of latest?.rows ?? []) {
     if (!groups.has(row.support)) groups.set(row.support, {credit: 0, debit: 0, positive: 0, negative: 0, missing: 0, people: []});
@@ -1949,17 +2139,25 @@ function presenceBankHtml(periods, expanded = new Set()) {
       const label = balance === null ? 'Sem saldo informado' :
         (balance < 0 ? '−' : balance > 0 ? '+' : '') + presenceHours(Math.abs(balance));
       const track = balance === null ? '' : presenceBankTrack(Math.max(0, -balance), Math.max(0, balance), personMaximum);
-      return '<li><div class="presence-bh-person"><span>' + esc(person.name) + '</span><strong>' + label + '</strong></div>' + track + '</li>';
+      const previousRows = (previous?.rows ?? []).filter(row => row.id === person.id);
+      const comparison = presenceBankChange([person], previousRows, previous?.period);
+      return '<li><div class="presence-bh-person"><span>' + esc(person.name) + '</span><strong>' + label +
+        '</strong></div>' + track + '<p class="desc presence-bh-change">' + esc(comparison).replace(/\n/g, '<br>') + '</p></li>';
     }).join('');
+    const comparison = presenceBankChange(team.people, (previous?.rows ?? []).filter(row => row.support === name), previous?.period);
+    const [balanceSummary, ...comparisonDetails] = comparison.split('\n');
     return '<details class="presence-bh-group" data-support="' + esc(name) + '"' + (expanded.has(name) ? ' open' : '') + '>' +
       '<summary><span class="presence-bh-heading"><b>' + esc(name) + '</b><span class="presence-bh-arrow" aria-hidden="true"></span></span>' +
       presenceBankTrack(team.debit, team.credit, maximum) +
-      '<span class="desc presence-bh-meta">Negativas: ' + presenceHours(team.debit) + ' (' + fmt(team.negative) +
-      ') · Positivas: ' + presenceHours(team.credit) + ' (' + fmt(team.positive) + ')' +
-      (team.missing ? ' · Sem saldo informado: ' + fmt(team.missing) : '') + '</span></summary>' +
+      '<span class="desc presence-bh-meta">POSITIVAS: ' + presenceHours(team.credit) + ' (' + fmt(team.positive) +
+      ') ● NEGATIVAS: ' + presenceHours(team.debit) + ' (' + fmt(team.negative) + ')' +
+      (team.missing ? ' · Sem saldo informado: ' + fmt(team.missing) : '') + ' | ' +
+      esc(balanceSummary) +
+      '</span></summary>' +
+      (comparisonDetails.length ? '<p class="desc presence-bh-variation">' + comparisonDetails.map(esc).join('<br>') + '</p>' : '') +
       '<ul class="presence-bh-people">' + people + '</ul></details>';
   });
-  return '<p class="presence-metric-total">' + esc(latest.period) + '</p><div class="presence-bh-list">' + rows.join('') + '</div>';
+  return '<p class="presence-metric-total">' + 'Fechamento de referência: ' + esc(latest.period) + '</p><div class="presence-bh-list">' + rows.join('') + '</div>';
 }
 
 function renderAbsAbsences(panel, periods, types) {
@@ -1972,8 +2170,8 @@ function renderAbsAbsences(panel, periods, types) {
   if (detailsOpen && details) details.open = true;
 }
 
-function renderPresenceMetrics(periods) {
-  renderPresenceWork(periods);
+function renderPresenceMetrics(periods, calc) {
+  renderPresenceWork(periods, calc);
   const bankPanel = $('presenceBankReport');
   const expandedSupports = new Set([...bankPanel.querySelectorAll('.presence-bh-group[open]')].map(group => group.dataset.support));
   bankPanel.innerHTML = presenceBankHtml(periods, expandedSupports);
@@ -1981,8 +2179,11 @@ function renderPresenceMetrics(periods) {
 
 $('presenceWorkMetric').addEventListener('change', () => {
   if (!presenceViewActive || !filename) return;
-  const records = presenceChartRecords(getPresenceReport().records);
-  renderPresenceWork(presenceMetricPeriods(records));
+  const report = getPresenceReport();
+  const records = presenceChartRecords(report.records);
+  const person = report.rank.find(entry => entry.id === presenceRankId);
+  const calc = person ? report.calc.filter(row => norm(row.COLABORADOR) === norm(person.name)) : report.calc;
+  renderPresenceWork(presenceMetricPeriods(records), calc);
 });
 function presenceHighlightHtml(report) {
   const {overall, rank, calc, exposure} = report;
@@ -2004,6 +2205,18 @@ function presenceChartRecords(records) {
   return presenceRankId === null ? records : records.filter(row => row.id === presenceRankId);
 }
 
+function paintPresenceAttainment(chartId, data, range) {
+  const elements = $(chartId).querySelectorAll('.bar');
+  data.forEach((item, index) => {
+    const bar = elements[index];
+    if (!bar || item.source.rate === null) return;
+    const fraction = range.max > range.min ? (item.rate - range.min) / (range.max - range.min) : 1;
+    const strength = Math.max(0, Math.min(1, fraction));
+    const lightness = 73 - strength * 45;
+    bar.style.background = 'linear-gradient(90deg, hsl(120 65% ' + lightness + '%), hsl(120 55% ' + (lightness + 7) + '%))';
+  });
+}
+
 function renderPresenceCharts(report) {
   const person = report.rank.find(entry => entry.id === presenceRankId);
   const records = presenceChartRecords(report.records);
@@ -2011,16 +2224,47 @@ function renderPresenceCharts(report) {
   const calc = person ? report.calc.filter(row => norm(row.COLABORADOR) === norm(person.name)) : report.calc;
   const rateBar = group => ({...group, rate: (group.rate ?? 0) * 100, source: group});
   const formatBar = item => item.source.rate === null ? '—' : presenceExposureDays(item.source) + " | " + presenceExposureRate(item.source);
-  bars('supportChart', presenceExposureBySupport(calc).map(rateBar), formatBar, () => false);
-  bars('periodChart', presenceExposureByPeriod(calc).map(rateBar), formatBar, () => false);
+  const supportRates = presenceExposureBySupport(calc).map(rateBar);
+  const periodRates = presenceExposureByPeriod(calc).map(rateBar);
+  const validRates = [...supportRates, ...periodRates].filter(item => item.source.rate !== null).map(item => item.rate);
+  const range = {min: Math.min(...validRates), max: Math.max(...validRates)};
+  bars('supportChart', supportRates, formatBar, () => false, 100);
+  bars('periodChart', periodRates, formatBar, () => false, 100);
+  paintPresenceAttainment('supportChart', supportRates, range);
+  paintPresenceAttainment('periodChart', periodRates, range);
   const counts = new Map();
   if (overall.present) counts.set('Presentes', overall.present);
   if (overall.vacations) counts.set('Férias', overall.vacations);
   drawEvents([], counts);
   drawPresenceLine(records, calc, person);
   const metricPeriods = presenceMetricPeriods(records);
-  renderPresenceMetrics(metricPeriods);
+  renderPresenceMetrics(metricPeriods, calc);
   renderPresencePeriodInsights(overall, person ? [person] : report.rank, calc, metricPeriods);
+  const detail = person ? report.detail.filter(row => norm(row.COLABORADOR) === norm(person.name)) : report.detail;
+  renderTable(detail);
+  $('rowCount').textContent = fmt(detail.length) + ' registros';
+  updateAnalysisScope(person?.name);
+}
+
+function presenceAbsenceLeaders(report) {
+  const known = report.overall.people.filter(person => person.absence !== null);
+  if (!known.length) return {hours: null, people: []};
+  const hours = Math.max(...known.map(person => person.absence));
+  const people = hours > 0 ? known.filter(person => person.absence === hours)
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')) : [];
+  return {hours, people};
+}
+
+function presenceAbsenceDetails(report) {
+  const result = presenceAbsenceLeaders(report);
+  return {
+    title: 'Maior ausência',
+    summary: result.hours === null ? 'Sem total de ausência informado no recorte.' :
+      'Maior total de ausência: ' + presenceHours(result.hours),
+    headers: ['COLABORADOR', 'HORAS DE AUSÊNCIA'],
+    rows: result.people.map(person => [person.name, presenceHours(person.absence)]),
+    note: 'Soma da coluna “AUSÊNCIAS” da aba “RESULTADO APOIO”, uma vez por pessoa e mês no recorte dos filtros. Empates são apresentados juntos. Pessoas com algum total mensal de ausência não informado ficam fora da comparação. O card usa os filtros superiores.'
+  };
 }
 
 function renderPresence() {
@@ -2028,6 +2272,11 @@ function renderPresence() {
   const {detail, overall, rank, exposure, days} = report;
   const first = rank[0];
   const ties = presenceTieCount(rank);
+  const absence = presenceAbsenceLeaders(report);
+  setCard('kpiPresenceAbsence', absence.hours === null ? '—' : presenceHours(absence.hours));
+  setCard('kpiPresenceAbsenceName', absence.people.length
+    ? shortName(absence.people[0].name) + (absence.people.length > 1 ? ' + ' + (absence.people.length - 1) : '')
+    : absence.hours === null ? 'Sem horas de ausência informadas' : 'Sem horas de ausência no recorte');
   setCard('kpiColab', fmt(overall.people.length));
   setCard('kpiDias', fmt(days));
   setCard('kpiMax', first ? presenceHours(first.minutes) : '—');
@@ -2049,7 +2298,6 @@ function renderPresence() {
     </button>`).join('')
     : '<div class="empty">Sem horas trabalhadas neste recorte.</div>';
   renderPresenceCharts(report);
-  renderTable(detail);
 }
 
 $('viewAbs').addEventListener('click', () => setDashboardView(false));
@@ -2166,7 +2414,7 @@ function absGeneralDetails() {
     summary: 'ABS Geral ' + formatAbsGeneral(result.abs),
     headers: ['Indicador', 'Valor'],
     rows,
-    note: 'A taxa divide os dias de ABS pelos dias de exposição e multiplica por 100. Os valores vêm da aba “CALCULADORA”. ' +
+    note: 'ABS considera atestado e INSS. Férias contextualiza ausências e não entra no numerador do ABS. A taxa divide os dias de ABS pelos dias de exposição e multiplica por 100. Os valores vêm da aba “CALCULADORA”. ' +
       (useTotal ? 'Com todos os filtros vazios, usa os valores da linha “TOTAL” quando disponíveis.'
         : events.length ? 'Ao filtrar Atestado, usa “ATESTADOS”. Ao filtrar Afastamento INSS, usa “DIAS INSS”. Com os dois marcados, soma as duas colunas.'
         : 'Neste recorte, soma a coluna “INTERCORRÊNCIA” e os dias de exposição das linhas selecionadas.')
@@ -2244,7 +2492,8 @@ const absCardDetailsButtons = [
   ['absCertificatesDetailsOpen', absCertificatesDetails],
   ['absWorkdaysDetailsOpen', absWorkdaysDetails, presenceWorkdaysDetails],
   ['absGeneralDetailsOpen', absGeneralDetails, presenceGeneralDetails],
-  ['presenceMaxDetailsOpen', null, presenceMaxDetails]
+  ['presenceMaxDetailsOpen', null, presenceMaxDetails],
+  ['presenceAbsenceDetailsOpen', null, presenceAbsenceDetails]
 ];
 let absCardDetailsOrigin;
 let absCardDetailsScroll;
